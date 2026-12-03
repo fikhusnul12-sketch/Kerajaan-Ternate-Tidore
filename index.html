@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kesultanan Ternate dan Kesultanan Tidore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ekspedisi ke Kepulauan Rempah — siswa mengetuk, menggeser, menyusun, menimbang, dan mengumpulkan cengkih.
+   IDEA: kantong rempah seorang penjelajah; setiap bab memberi satu butir cengkih bila tugasnya selesai.
+   PICTURE: dua gunung api berhadapan (Gamalama & Kie Matubu), kora-kora, kapal Eropa, pohon cengkih; peta Maluku yang bisa dijelajah.
+   COLOUR and TYPE: laut vulkanik biru-tua, emas Ternate, teal Tidore, merah fuli (pala) sebagai aksen; Lalezar + Lexend.
+   LAYOUT: tiap bab bentuk berbeda: adegan, kartu lipat, kalkulator, gulungan samping, papan susun, timbangan, scrollytelling, reaksi berantai, galeri, kuis. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071c26);--bg2:light-dark(#eef5f6,#0c2833);--ink:light-dark(#0f2129,#e7f1f3);--mut:light-dark(#4b6069,#a3bcc4);
+--sea:#0e3446;--sea2:#16607a;--gold:#f2b134;--gold2:light-dark(#a8700a,#f7c45c);--tid:#1d8a87;--tid2:light-dark(#11706d,#4fd0c9);--mace:#d64933;--mace2:light-dark(#b8341f,#ff8a73);--clove:#6e2a22;
+--line:light-dark(#d4e2e5,#1d4250);--card:light-dark(#ffffff,#0e2f3b);--ok:light-dark(#18794a,#61d79c);--no:light-dark(#b3261e,#ff8a80);--r:20px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 "Lexend",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lalezar","Lexend",sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0 0 .35em;letter-spacing:.01em}
+h2{font-size:clamp(36px,5.2vw,56px)}h3{font-size:clamp(22px,2.4vw,28px)}
+p{margin:.2em 0 .85em;max-width:68ch}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{position:relative;padding:clamp(52px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.dark{background:var(--sea);color:#e8f3f5;--ink:#e8f3f5;--mut:#b2cdd4;--card:#123f52;--line:#2a5d70;--bg2:#103b4d}
+.clove{background:#5b231c;color:#fff2ec;--ink:#fff2ec;--mut:#f0c9bd;--card:#6e2f27;--line:#8c4a40;--bg2:#682a22}
+.goldb{background:var(--gold);color:#241703;--ink:#241703;--mut:#5a3f08;--card:#ffd57a;--line:#d39a1c;--bg2:#ffc957}
+.teal{background:#0f5f5d;color:#e9fbfa;--ink:#e9fbfa;--mut:#b5e2df;--card:#14716e;--line:#2b8a86;--bg2:#126a67}
+.tint{background:var(--bg2)}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;margin-bottom:10px;padding:5px 14px;border-radius:999px;background:var(--sea2);color:#fff}
+.dark .kick,.teal .kick{background:var(--gold);color:#241703}.clove .kick{background:#fff2ec;color:#5b231c}.goldb .kick{background:#241703;color:var(--gold)}
+.lead{font-size:clamp(17px,1.7vw,20px);color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid currentColor;background:transparent;font-weight:700;transition:transform .15s,box-shadow .2s,background .2s;text-decoration:none;color:inherit}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.96)}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#241703;box-shadow:0 5px 0 #b07a0c}
+.btn.pri:active{box-shadow:0 1px 0 #b07a0c;transform:translateY(4px)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.4vw,26px)}
+.fb{min-height:1.6em;font-weight:700;margin-top:10px}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.dark .fb.ok,.clove .fb.ok,.teal .fb.ok{color:#9af0c4}.dark .fb.no,.clove .fb.no,.teal .fb.no{color:#ffb4ab}
+.reward{display:inline-flex;align-items:center;gap:6px;background:var(--mace);color:#fff;font-weight:700;font-size:13px;padding:3px 11px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.reward.got{background:var(--ok);color:#04150c}
+.photo{margin:0;border-radius:var(--r);overflow:hidden;background:#0002;position:relative;cursor:zoom-in}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.photo:hover img{transform:scale(1.05)}
+.photo figcaption{position:absolute;inset:auto 0 0 0;padding:34px 14px 10px;background:linear-gradient(transparent,#000c);color:#fff;font-size:14px;line-height:1.35}
+.note{border-left:6px solid var(--mace);background:var(--bg2);padding:14px 16px;border-radius:0 14px 14px 0;margin:16px 0}
+.dark .note,.clove .note,.teal .note{border-color:var(--gold)}
+.g2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:880px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+[data-a]{opacity:0;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+[data-a=up]{transform:translateY(40px)}[data-a=left]{transform:translateX(-50px)}[data-a=right]{transform:translateX(50px)}[data-a=zoom]{transform:scale(.88)}
+[data-a].in{opacity:1;transform:none}
+
+/* bar atas */
+.top{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:10px;padding:8px max(3vw,12px)}
+.brand{font-family:"Lalezar";font-size:21px;white-space:nowrap;color:var(--ink);text-decoration:none;line-height:1}
+.brand b{color:var(--gold2);font-weight:400}.brand i{color:var(--tid2);font-style:normal}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--mut);font-size:14px;font-weight:600;transition:background .2s,color .2s}
+.nav a.on{background:var(--sea);color:#fff}
+.bag{flex:none;display:flex;align-items:center;gap:6px;font-weight:700;background:var(--mace);color:#fff;padding:6px 13px 6px 9px;border-radius:999px;font-size:15px;border:0;min-height:40px}
+.bag svg{width:22px;height:22px}
+.bag.pop{animation:pop .6s}
+@keyframes pop{40%{transform:scale(1.3) rotate(-8deg)}}
+@media(max-width:640px){.brand{display:none}}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--gold),var(--mace));width:0}
+
+/* panel kantong */
+.drawer{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:#03141bb3;padding:16px}
+.drawer.open{display:grid;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.drawer .box{width:min(560px,100%);max-height:88svh;overflow:auto;background:var(--card);border-radius:24px;padding:22px;border:1px solid var(--line)}
+.tasks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.tasks li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--bg2);font-size:15px}
+.tasks li a{color:inherit;flex:1;text-decoration:none}
+.tasks li .ck{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px dashed var(--mut);flex:none}
+.tasks li.done .ck{border:0;background:var(--mace)}
+.tasks li.done .ck svg{display:block}.tasks li .ck svg{display:none;width:16px;height:16px}
+.toast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,140%);z-index:95;background:#241703;color:#ffe9b8;padding:12px 18px;border-radius:999px;font-weight:700;box-shadow:0 12px 30px #0006;transition:transform .45s cubic-bezier(.2,.8,.2,1.2);display:flex;gap:10px;align-items:center;max-width:92vw}
+.toast{opacity:0;visibility:hidden}.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast svg{width:24px;height:24px;flex:none}
+
+/* hero */
+.hero{position:relative;background:#0b2a3a;color:#fff;overflow:hidden}
+.scene-wrap{position:relative;height:min(100svh,860px);min-height:560px}
+.scene-wrap svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:absolute;z-index:3;top:0;left:0;right:0;text-align:center;padding:clamp(30px,6vw,70px) max(5vw,16px) 0;pointer-events:none}
+.hero .txt>*{pointer-events:auto}
+.hero h1{font-size:clamp(44px,7.2vw,98px);margin:0;text-shadow:0 6px 30px #0008;line-height:.92}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(50px) scale(.9);animation:win .9s cubic-bezier(.2,.8,.2,1.15) forwards}
+.hero h1 .t1{color:#ffd47a}.hero h1 .t2{color:#8ff1e8}
+@keyframes win{to{opacity:1;transform:none}}
+.hero .sub{font-size:clamp(17px,2vw,22px);font-weight:600;max-width:40ch;margin:.55em auto .9em;text-shadow:0 2px 14px #000b}
+.hero .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.hint{display:inline-flex;align-items:center;gap:8px;background:#06202bcc;border:1px solid #f2b13488;padding:8px 14px;border-radius:999px;font-weight:600;font-size:14.5px}
+.hint b{color:var(--gold)}
+.hero .btn{color:#fff}
+@media(max-width:760px){
+ .hero .txt{position:relative;padding-bottom:18px;background:linear-gradient(#0b2a3a,#14506a)}
+ .scene-wrap{height:62svh;min-height:380px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .scene-wrap::-webkit-scrollbar{display:none}
+ .scene-wrap svg.scene{position:relative;inset:auto;height:100%;width:auto;aspect-ratio:1200/930;max-width:none}
+}
+@media(min-width:761px){.hint .mob{display:none}}
+@media(max-width:760px){.hint{flex-wrap:wrap;justify-content:center;text-align:center}}
+.hot{cursor:pointer}
+.hot .ring{fill:none;stroke:#ffd47a;stroke-width:3;animation:ring 1.9s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.hot .dot{fill:#ffd47a;stroke:#3a2504;stroke-width:2.5}
+.hot.found .ring{animation:none;stroke:#9af0c4;opacity:.9}.hot.found .dot{fill:#9af0c4}
+@keyframes ring{from{transform:scale(.5);opacity:1}to{transform:scale(2);opacity:0}}
+.bubble{position:absolute;z-index:6;width:min(320px,86vw);background:#fffaf0;color:#2a1a05;border-radius:18px;padding:14px 16px 12px;box-shadow:0 18px 40px #0008;font-size:15px;line-height:1.45;animation:bub .35s cubic-bezier(.2,.8,.2,1.3);border:3px solid var(--gold)}
+.bubble b{display:block;font-family:"Lalezar";font-weight:400;font-size:21px;color:var(--clove);margin-bottom:2px;padding-right:28px}
+.bubble .x{position:absolute;top:4px;right:6px;border:0;background:none;font-size:24px;width:40px;height:40px;color:var(--clove)}
+@keyframes bub{from{opacity:0;transform:scale(.6) translateY(10px)}}
+.wave{animation:wv 8s linear infinite}.wave.b{animation-duration:13s;animation-direction:reverse}
+@keyframes wv{to{transform:translateX(-240px)}}
+.bob{animation:bob 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+.bob.d2{animation-delay:-1.4s;animation-duration:5s}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-1.8deg)}}
+.sail-in{animation:sailin 46s linear infinite}
+@keyframes sailin{0%{transform:translateX(260px)}100%{transform:translateX(-120px)}}
+.drift{animation:drift 70s linear infinite}.drift.r{animation-duration:110s;animation-direction:reverse}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(1400px)}}
+.smoke circle{animation:smk 9s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.smoke circle:nth-child(2){animation-delay:-3s}.smoke circle:nth-child(3){animation-delay:-6s}
+@keyframes smk{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:.75}100%{transform:translate(70px,-150px) scale(2.2);opacity:0}}
+.fall{position:absolute;top:-30px;z-index:2;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),calc(100svh + 60px)) rotate(var(--rot))}}
+.wavebot{position:absolute;left:0;right:0;bottom:-1px;height:40px;overflow:hidden;pointer-events:none;z-index:4}
+.wavebot svg{position:absolute;bottom:0;width:200%;height:100%;animation:wvx 16s linear infinite}
+@keyframes wvx{to{transform:translateX(-50%)}}
+
+/* statistik pembuka */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.fact{border-radius:18px;padding:18px;background:var(--card);border:1px solid var(--line)}
+.fact .n{font-family:"Lalezar";font-size:clamp(36px,4.5vw,52px);line-height:1;color:var(--gold2)}
+.fact.td .n{color:var(--tid2)}.fact.m .n{color:var(--mace2)}
+.fact span{display:block;font-size:14.5px;color:var(--mut);margin-top:4px}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Kie Raha */
+.kie{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.mt{position:relative;border:0;border-radius:18px;padding:0;background:var(--bg2);overflow:hidden;text-align:left;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;border:2px solid transparent;transition:transform .2s,border-color .2s}
+.mt:hover{transform:translateY(-4px)}
+.mt svg{position:absolute;inset:0;width:100%;height:100%}
+.mt .lab{position:relative;padding:10px 12px;font-family:"Lalezar";font-size:22px;line-height:1;background:linear-gradient(transparent,var(--bg2) 40%)}
+.mt .more{position:relative;font-family:"Lexend";font-size:13.5px;line-height:1.4;color:var(--mut);padding:0 12px 12px;display:none;background:var(--bg2)}
+.mt.open{border-color:var(--gold)}.mt.open .more{display:block;animation:fade .4s}
+.mt.open svg{opacity:.35}
+@media(max-width:700px){.kie{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.spice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.flip{perspective:900px;border:0;padding:0;background:none;text-align:left;height:250px;width:100%}
+.flip .fi{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .fa,.flip .fbk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden}
+.flip .fa img{width:100%;height:100%;object-fit:cover}
+.flip .fa span{position:absolute;left:10px;bottom:10px;background:#000a;color:#fff;padding:4px 12px;border-radius:999px;font-weight:700;font-size:15px}
+.flip .fbk{transform:rotateY(180deg);background:var(--clove);color:#fff2ec;padding:16px;font-size:14.5px;line-height:1.5;display:flex;flex-direction:column;justify-content:center}
+.flip .fbk b{font-family:"Lalezar";font-weight:400;font-size:24px;color:#ffd47a}
+
+/* sumber sejarah: kartu berkas */
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:20px}
+.file{perspective:1000px;height:240px;border:0;padding:0;background:none;text-align:left}
+.file .fi{position:relative;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.file.on .fi{transform:rotateY(180deg)}
+.file .fa,.file .fbk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:16px;display:flex;flex-direction:column}
+.file .fa{background:linear-gradient(160deg,#f8e6c0,#e7c98e);color:#3a2504;border:1px solid #c9a35b;box-shadow:inset 0 0 40px #b07a0c33}
+.file .fa .yr{font-family:"Lalezar";font-size:38px;line-height:1;color:var(--clove)}
+.file .fa .nm{font-weight:700;font-size:17px;line-height:1.25;margin-top:6px}
+.file .fa .ty{margin-top:auto;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.file .fa .seal{width:44px;height:44px;border-radius:50%;background:var(--mace);color:#fff;display:grid;place-items:center;font-family:"Lalezar";font-size:20px;transform:rotate(-12deg)}
+.file .fbk{transform:rotateY(180deg);background:var(--sea);color:#e8f3f5;font-size:14px;line-height:1.5;overflow:auto;border:1px solid #2a5d70}
+.file .fbk b{color:#ffd47a}
+.calc{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+.seg{display:inline-flex;background:var(--bg2);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px;font-size:15px}
+.seg button.on{background:var(--sea);color:#fff}
+.dark .seg button.on{background:var(--gold);color:#241703}
+input[type=range]{width:100%;accent-color:var(--mace);height:32px}
+.bigyear{font-family:"Lalezar";font-size:clamp(56px,9vw,104px);line-height:.9;color:var(--gold2);font-variant-numeric:tabular-nums}
+.eq{font-size:17px;color:var(--mut);font-variant-numeric:tabular-nums}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 16px;font-weight:600;min-height:46px;text-align:left}
+.opt:hover{border-color:var(--gold)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 14%,var(--card));animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* peta */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:stretch;margin-top:20px}
+@media(max-width:960px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative;border-radius:22px;overflow:hidden;background:#0d4157;border:1px solid #2a5d70;aspect-ratio:4/3;width:100%;touch-action:none;cursor:grab}
+@media(max-width:600px){.mapbox{aspect-ratio:1/1.05}}
+.mapbox.drag{cursor:grabbing}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mapbox .zm{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:3}
+.mapbox .zm button{width:44px;height:44px;border-radius:12px;border:0;background:#fffaf0;color:#0e3446;font-size:22px;font-weight:700;box-shadow:0 4px 12px #0005}
+.mapbox .ttl{position:absolute;left:12px;top:12px;z-index:3;background:#06202bdd;color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;max-width:calc(100% - 80px)}
+.mapbox .legend{position:absolute;left:10px;bottom:10px;z-index:3;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 20px)}
+.mapbox .legend span{background:#06202bdd;color:#fff;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.mapbox .legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.layers{display:flex;gap:6px;flex-wrap:wrap}
+.layers button{border:2px solid #2a5d70;background:transparent;color:#e8f3f5;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14.5px;min-height:44px}
+.layers button.on{background:var(--gold);border-color:var(--gold);color:#241703}
+.layers button.seen:not(.on)::after{content:" ✓";color:#9af0c4}
+.mpanel{display:flex;flex-direction:column;gap:12px}
+.mpanel .info{flex:1;background:#123f52;border:1px solid #2a5d70;border-radius:18px;padding:16px;min-height:170px}
+.mpanel .info h3{color:#ffd47a;margin-bottom:.2em}
+.mlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mlist button{border:1px solid #2a5d70;background:#0e3446;color:#e8f3f5;border-radius:10px;padding:6px 10px;font-size:13.5px;font-weight:600;min-height:38px}
+.mlist button.on{background:#ffd47a;color:#241703;border-color:#ffd47a}
+.mk{cursor:pointer}
+.mk .pulse{animation:ring 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.mk text{font-family:"Lexend";font-weight:700;paint-order:stroke;stroke:#06202b;stroke-width:3.5px;stroke-linejoin:round;fill:#fff;pointer-events:none}
+.mk.on circle.c{stroke:#fff;stroke-width:3}
+.route{fill:none;stroke-dasharray:8 7;animation:dash 2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-30}}
+
+/* islam: gulungan */
+.scrollx{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.scrollx>*{flex:0 0 min(360px,84%);scroll-snap-align:start}
+.step{position:relative;border-radius:22px;padding:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.step .yr{font-family:"Lalezar";font-size:40px;line-height:1;color:var(--mace2)}
+.step .who{font-weight:700;font-size:18px}
+.step svg.ic{width:64px;height:64px}
+.arrows{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:20px;font-weight:700}
+.reform{margin-top:26px}
+.switch{display:inline-flex;align-items:center;gap:12px;border:0;background:none;font-weight:700;font-size:16px;padding:6px 0;min-height:46px}
+.switch .tr{width:66px;height:36px;border-radius:999px;background:var(--line);position:relative;transition:background .3s}
+.switch .tr::after{content:"";position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0004;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.switch[aria-checked=true] .tr{background:var(--ok)}
+.switch[aria-checked=true] .tr::after{transform:translateX(30px)}
+.rtab{display:grid;gap:8px;margin-top:12px}
+.rrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--bg2)}
+.rrow b{font-size:14px;color:var(--mut)}
+.rrow .v{font-weight:700;font-size:16.5px;transition:color .3s}
+.rrow .v.chg{animation:pulseIn .6s}
+@keyframes pulseIn{0%{transform:scale(.8);opacity:0}100%{transform:none;opacity:1}}
+@media(max-width:520px){.rrow{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* uli lima vs uli siwa */
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+@media(max-width:700px){.board{grid-template-columns:minmax(0,1fr)}}
+.zone{border-radius:22px;padding:16px;min-height:220px;border:3px dashed transparent;transition:border-color .2s,transform .2s}
+.zone.t{background:linear-gradient(160deg,#f2b134,#e08e12);color:#241703}
+.zone.d{background:linear-gradient(160deg,#1d8a87,#0f5f5d);color:#e9fbfa}
+.zone.ready{border-color:#fff;transform:scale(1.01)}
+.zone h3{display:flex;align-items:center;gap:10px}
+.zone .lead2{font-size:14px;opacity:.85;margin:0 0 10px}
+.zone .slots{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:15.5px;min-height:44px;background:#fffaf0;color:#241703;box-shadow:0 4px 0 #0003;touch-action:manipulation}
+.chip.leader{background:#241703;color:#ffd47a;box-shadow:none;cursor:default}
+.zone.d .chip.leader{color:#8ff1e8}
+.chip.sel{outline:4px solid var(--mace);outline-offset:2px;transform:translateY(-3px)}
+.chip.wrong{animation:shake .4s;background:#ffd2c8}
+.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:16px;border-radius:20px;background:var(--bg2);min-height:76px;margin-top:16px}
+
+/* eropa: timbangan */
+.scale-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:18px}
+@media(max-width:880px){.scale-wrap{grid-template-columns:minmax(0,1fr)}}
+.scalebox{position:relative;aspect-ratio:16/11;max-height:440px}
+.scalebox svg{width:100%;height:100%}
+#panL{transform-origin:100px 128px}#panR{transform-origin:500px 128px}
+#beam{transition:transform 1.1s cubic-bezier(.3,1.5,.5,1);transform-origin:300px 120px}
+.pan{transition:transform 1.1s cubic-bezier(.3,1.5,.5,1)}
+.years{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.years button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font-weight:700;min-height:44px;font-variant-numeric:tabular-nums}
+.years button.on{background:var(--mace);border-color:var(--mace);color:#fff}
+.years button.seen:not(.on){border-color:var(--ok)}
+.ev{min-height:150px}
+.ev .y{font-family:"Lalezar";font-size:46px;line-height:1;color:var(--mace2)}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+@media(max-width:620px){.why{grid-template-columns:minmax(0,1fr)}}
+.lift{border:0;text-align:left;border-radius:18px;padding:18px;background:var(--card);border:1px solid var(--line);min-height:120px;position:relative;overflow:hidden}
+.lift .cover{position:absolute;inset:0;display:grid;place-items:center;background:var(--clove);color:#fff2ec;font-family:"Lalezar";font-size:24px;transition:transform .6s cubic-bezier(.6,-0.2,.3,1.3);padding:10px;text-align:center}
+.lift.on .cover{transform:translateY(-102%)}
+
+/* perlawanan: scrolly */
+.scrolly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:20px}
+.sticky{align-self:start;position:sticky;top:84px;height:min(76svh,620px);border-radius:24px;overflow:hidden;background:#3e1712}
+.sticky .pic{position:absolute;inset:0;opacity:0;transition:opacity .7s}
+.sticky .pic.on{opacity:1}
+.sticky .pic img{width:100%;height:100%;object-fit:cover}
+.sticky .pic.contain img{object-fit:contain;background:#f3e6c8}
+.sticky .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 14px;background:linear-gradient(transparent,#000d);color:#fff;font-size:13.5px}
+.sticky .yr{position:absolute;left:16px;top:12px;font-family:"Lalezar";font-size:clamp(46px,6vw,76px);line-height:1;color:#ffd47a;text-shadow:0 4px 20px #000c;font-variant-numeric:tabular-nums}
+.steps{display:flex;flex-direction:column;gap:22vh;padding:8vh 0 18vh}
+.st{border-radius:20px;padding:20px;background:var(--card);border:1px solid var(--line);opacity:.45;transition:opacity .4s,transform .4s}
+.st.on{opacity:1;transform:scale(1.02);border-color:#ffd47a}
+.st .y{font-family:"Lalezar";font-size:30px;line-height:1;color:#ffd47a}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.compare div{background:var(--bg2);border-radius:12px;padding:10px;font-size:14px}
+.compare b{display:block;font-family:"Lalezar";font-size:28px;font-weight:400;color:#ffd47a;line-height:1.1}
+@media(max-width:820px){.scrolly{grid-template-columns:minmax(0,1fr)}.sticky{top:62px;height:38svh;z-index:2}.steps{gap:12vh;padding-top:2vh}}
+.isl72{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin-top:12px}
+.isl72 i{aspect-ratio:1;border-radius:50%;background:#ffffff22;transition:background .3s,transform .3s}
+.isl72 i.on{background:#ffd47a;transform:scale(1.15)}
+.count72{font-family:"Lalezar";font-size:64px;line-height:1;color:#ffd47a;font-variant-numeric:tabular-nums}
+
+/* voc: reaksi berantai */
+.chain{display:grid;gap:12px;margin-top:20px;counter-reset:c}
+.dom{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:start;border-radius:18px;padding:16px;background:var(--card);border:1px solid var(--line);transform-origin:left bottom;transition:transform .5s cubic-bezier(.5,-0.4,.4,1.4),opacity .5s,background .4s}
+.dom .y{font-family:"Lalezar";font-size:34px;line-height:1;color:var(--gold2);font-variant-numeric:tabular-nums}
+.dom .body{opacity:.12;filter:blur(3px);transition:opacity .5s,filter .5s}
+.dom.tip{animation:topple .7s ease}
+.dom.done .body{opacity:1;filter:none}
+.dom.done{background:color-mix(in srgb,var(--gold) 12%,var(--card))}
+@keyframes topple{0%{transform:none}40%{transform:rotate(-4deg) translateX(10px)}100%{transform:none}}
+@media(max-width:560px){.dom{grid-template-columns:minmax(0,1fr);gap:4px}}
+.cost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
+.cost>div{border-radius:18px;padding:16px}
+.cost .plus{background:color-mix(in srgb,var(--ok) 15%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}
+.cost .minus{background:color-mix(in srgb,var(--no) 13%,var(--card));border:1px solid color-mix(in srgb,var(--no) 40%,transparent)}
+@media(max-width:620px){.cost{grid-template-columns:minmax(0,1fr)}}
+
+/* tidore */
+.portrait{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.portrait img{width:150px;height:190px;object-fit:cover;border-radius:16px;border:4px solid #8ff1e8;background:#fff}
+@media(max-width:520px){.portrait{grid-template-columns:minmax(0,1fr)}.portrait img{width:130px;height:165px}}
+.rja{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.rja button{border:0;border-radius:16px;padding:14px 8px;background:var(--card);border:1px solid var(--line);font-weight:700;min-height:70px;transition:transform .2s}
+.rja button.on{background:#8ff1e8;color:#06302f;transform:translateY(-3px)}
+@media(max-width:560px){.rja{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* silsilah */
+.dyn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+@media(max-width:760px){.dyn{grid-template-columns:minmax(0,1fr)}}
+.ladder{position:relative;padding-left:26px}
+.ladder::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--c)}
+.rung{position:relative;display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px;margin-bottom:10px;transition:transform .2s}
+.rung::before{content:"";position:absolute;left:-23px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:4px solid var(--c)}
+.rung:hover{transform:translateX(4px)}
+.rung .nm{font-weight:700;font-size:16.5px}.rung .yr{font-size:13.5px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rung .ds{display:none;font-size:14.5px;margin-top:6px;color:var(--mut)}
+.rung.open{border-color:var(--c)}.rung.open .ds{display:block;animation:fade .4s}
+
+/* galeri */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.gal figure{flex:0 0 min(440px,82%);scroll-snap-align:start;aspect-ratio:4/3}
+.lb{position:fixed;inset:0;z-index:99;background:#020b10f0;display:none;place-items:center;padding:16px}
+.lb.open{display:grid;animation:fade .25s}
+.lb img{max-width:min(1100px,96vw);max-height:78svh;border-radius:12px;object-fit:contain}
+.lb p{color:#fff;text-align:center;max-width:70ch;margin:10px auto 0;font-size:15px}
+.lb button{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;font-size:26px;color:#000}
+.legacy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:820px){.legacy{grid-template-columns:minmax(0,1fr)}}
+.legacy .card h3{color:var(--gold2)}
+.quote{font-family:"Lalezar";font-size:clamp(26px,3.4vw,40px);line-height:1.15;max-width:28ch;margin:30px 0 6px}
+
+/* tabs wawasan */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.tabs button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:700;min-height:44px}
+.tabs button.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.tabp{display:none;margin-top:14px}.tabp.on{display:block;animation:fade .4s}
+
+/* kuis */
+.quiz{max-width:820px;margin:0 auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qbar{height:10px;border-radius:999px;background:#ffffff22;overflow:hidden;margin:12px 0 18px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--mace));transition:width .4s}
+.qtext{font-size:clamp(19px,2.2vw,23px);font-weight:700;line-height:1.4}
+.qopts{display:grid;gap:10px;margin-top:16px}
+.qopts .opt{color:var(--ink);background:var(--card);border-color:var(--line);display:flex;gap:12px;align-items:center}
+.qopts .opt i{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--bg2);font-style:normal;font-weight:700}
+.expl{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg2);display:none}
+.expl.on{display:block;animation:fade .3s}
+.result{text-align:center}
+.result .big{font-family:"Lalezar";font-size:clamp(70px,12vw,130px);line-height:1;color:var(--gold)}
+.stars{display:flex;justify-content:center;gap:8px;margin:10px 0}
+.stars svg{width:48px;height:48px}
+
+/* glosarium */
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:16px}
+.gloss div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.gloss b{display:block;font-size:16px;color:var(--mace2)}
+.search{width:100%;max-width:420px;font:inherit;font-size:16px;padding:12px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-top:10px}
+footer{background:#06161d;color:#a3bcc4;font-size:14.5px}
+footer a{color:#ffd47a}
+footer ul{padding-left:18px;margin:6px 0}
+
+/* cadangan untuk peramban lama yang belum mengenal light-dark() */
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#ffffff;--bg2:#eef5f6;--ink:#0f2129;--mut:#4b6069;--gold2:#a8700a;--tid2:#11706d;--mace2:#b8341f;--line:#d4e2e5;--card:#ffffff;--ok:#18794a;--no:#b3261e}}
+body{padding-bottom:64px}
+.iconb{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0}
+.iconb svg{width:20px;height:20px}
+/* dek pelayaran */
+.dock{position:fixed;left:0;right:0;bottom:0;height:60px;z-index:55;background:linear-gradient(#11566c,#0b2d3c);border-top:2px solid #f2b13466}
+.dock .sea{position:absolute;left:22px;right:22px;top:33px;height:3px;background:repeating-linear-gradient(90deg,#bfe9f066 0 10px,transparent 10px 18px)}
+.dock .nd{position:absolute;top:19px;transform:translateX(-50%);width:32px;height:32px;border:0;background:transparent;padding:0;display:grid;place-items:center}
+.dock .nd i{width:12px;height:12px;border-radius:50%;background:#bfe9f0;box-shadow:0 0 0 3px #0b2d3c;transition:background .3s,transform .3s}
+.dock .nd.v i{background:var(--gold);transform:scale(1.25)}
+.dock .nd span{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#06202b;color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:7px;opacity:0;pointer-events:none;transition:opacity .2s}
+.dock .nd:hover span,.dock .nd:focus-visible span{opacity:1}
+.dock .boat{position:absolute;top:2px;width:56px;height:44px;transform:translateX(-50%);pointer-events:none;transition:left .2s linear}
+.dock .boat svg{animation:bob 2.6s ease-in-out infinite;transform-origin:center bottom}
+.dock .boat.flip svg{transform:scaleX(-1)}
+/* pemandu Jou */
+.jou{position:fixed;left:12px;bottom:72px;z-index:57;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.jou .av{pointer-events:auto;width:70px;height:70px;border-radius:50%;border:3px solid var(--gold);background:#0e3446;padding:0;box-shadow:0 10px 24px #0006;animation:jbob 3s ease-in-out infinite;flex:none}
+.jou .av svg{width:100%;height:100%;border-radius:50%}
+@keyframes jbob{50%{transform:translateY(-5px)}}
+.jou .say{pointer-events:auto;position:relative;max-width:min(300px,calc(100vw - 110px));background:#fffaf0;color:#2a1a05;border:3px solid var(--gold);border-radius:18px 18px 18px 4px;padding:10px 34px 10px 14px;font-size:14.5px;line-height:1.45;box-shadow:0 12px 30px #0005;margin-bottom:34px;transform-origin:left bottom;transition:transform .35s cubic-bezier(.2,.8,.2,1.3),opacity .3s}
+.jou .say.hide{transform:scale(.4);opacity:0;pointer-events:none}
+.jou .say b{color:var(--clove)}
+.jou .say .x{position:absolute;right:2px;top:0;border:0;background:none;width:34px;height:34px;font-size:20px;color:var(--clove)}
+@media(max-width:600px){.jou .av{width:54px;height:54px}.jou{bottom:68px;left:8px}.jou .say{font-size:13.5px;margin-bottom:26px}}
+/* hiasan paralaks */
+.decow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.decow svg{position:absolute;right:-3%;top:4%;width:min(34vw,380px);height:auto;opacity:.16;color:var(--mace);will-change:transform}.dark .decow svg,.teal .decow svg,.clove .decow svg{color:#ffd47a;opacity:.12}.goldb .decow svg{color:#7b2d26}
+.band>.wrap{z-index:1}
+/* kemiringan 3D */
+.tilt{transition:transform .25s ease,opacity .8s,border-color .2s;transform-style:preserve-3d}
+/* siapa berlayar */
+.arrive{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:40px}
+@media(max-width:880px){.arrive{grid-template-columns:minmax(0,1fr)}}
+.arr-map{position:relative;border-radius:22px;overflow:hidden;background:#0d4157;aspect-ratio:3/2;border:1px solid var(--line)}
+.arr-map svg{position:absolute;inset:0;width:100%;height:100%}
+.arr-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.arr-btns button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 6px;font-weight:700;font-size:14.5px;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .2s}
+.arr-btns button small{font-weight:600;color:var(--mut);font-size:12.5px}
+.arr-btns button:hover{transform:translateY(-3px)}
+.arr-btns button.on{background:var(--sea);border-color:var(--sea);color:#fff}.arr-btns button.on small{color:#b2cdd4}
+.arr-btns button.seen:not(.on){border-color:var(--ok)}
+@media(max-width:420px){.arr-btns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trail{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* mesin waktu */
+.tm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:18px}
+@media(max-width:880px){.tm{grid-template-columns:minmax(0,1fr)}}
+.tm-stage{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3;transition:background .8s;box-shadow:0 20px 50px #0e344633}
+.tm-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.tm-stage .sc{animation:scIn .8s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+@keyframes scIn{from{opacity:0;transform:scale(1.08)}}
+.tm-yr{position:absolute;left:16px;top:12px;font-family:"Lalezar";font-size:clamp(40px,6vw,64px);line-height:1;color:#fff;text-shadow:0 4px 18px #0008;font-variant-numeric:tabular-nums}
+.tm-who{font-family:"Lalezar";font-size:clamp(26px,3vw,34px);line-height:1.1;color:var(--mace2)}
+.tm-txt p{min-height:7.5em}
+.tm-ticks{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--mut);margin:-4px 2px 12px;font-variant-numeric:tabular-nums}
+.tm-ticks button{border:0;background:none;padding:4px;min-height:34px;color:inherit;font-weight:700;font-size:12.5px}
+.tm-ticks button.on{color:var(--mace2)}
+.fadeup{animation:fu .5s ease}
+@keyframes fu{from{opacity:0;transform:translateY(12px)}}
+/* permainan usir Portugis */
+.game{margin-top:40px}
+.arena{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9;max-height:70svh;width:100%;background:radial-gradient(circle at 50% 50%,#1d7f97,#0b3d4f 70%);border:3px solid #ffd47a;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+@media(max-width:600px){.arena{aspect-ratio:4/5}}
+.arena>svg{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:8px;z-index:2;pointer-events:none}
+.hud span{background:#06202bdd;color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:15px;display:inline-flex;gap:4px;align-items:center;font-variant-numeric:tabular-nums}
+.hud svg{width:18px;height:18px}
+.gover{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#06202bb8;text-align:center;padding:16px}
+.gover.hide{display:none}
+.gover h3{color:#ffd47a;font-size:clamp(28px,4vw,40px)}
+.gover p{color:#e8f3f5;margin:0 auto 14px}
+.pship{cursor:pointer}
+.pship.sunk{animation:sink .7s ease forwards}
+@keyframes sink{to{transform:translateY(40px) rotate(25deg);opacity:0}}
+.splash{animation:spl .6s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes spl{from{transform:scale(.3);opacity:1}to{transform:scale(2.4);opacity:0}}
+.arena.hurt{animation:hurt .4s}
+@keyframes hurt{30%{box-shadow:inset 0 0 0 999px #d6493355}}
+/* domino */
+.dom{grid-template-columns:44px 110px minmax(0,1fr)}
+.dom .tile{width:34px;height:64px;border-radius:7px;background:#241703;display:grid;grid-template-rows:1fr 1fr;padding:6px 0;transform-origin:85% 100%;transition:transform .45s cubic-bezier(.6,-0.3,.6,1.2);box-shadow:3px 3px 0 #0003}
+.dom .tile::before,.dom .tile::after{content:"";width:8px;height:8px;border-radius:50%;background:#ffd47a;margin:auto;box-shadow:0 0 0 0 #ffd47a}
+.dom .tile::after{box-shadow:-8px 0 0 #ffd47a,8px 0 0 #ffd47a}
+.dom.done .tile{transform:rotate(-24deg);background:var(--mace)}
+@media(max-width:560px){.dom{grid-template-columns:40px minmax(0,1fr)}.dom .body{grid-column:1/-1}}
+/* permainan pasangan */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;max-width:880px}
+@media(max-width:620px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mc{perspective:800px;border:0;padding:0;background:none;aspect-ratio:3/4;max-height:200px;width:100%}
+.mc .fi{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.mc.on .fi,.mc.ok .fi{transform:rotateY(180deg)}
+.mc .fa,.mc .fbk{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;padding:8px;text-align:center}
+.mc .fa{background:repeating-linear-gradient(45deg,#0e3446 0 10px,#123f52 10px 20px);border:3px solid var(--gold)}
+.mc .fa svg{width:44%;height:auto}
+.mc .fbk{transform:rotateY(180deg);background:var(--card);border:2px solid var(--line);font-weight:700;font-size:clamp(12.5px,1.5vw,15px);line-height:1.3}
+.mc .fbk.p{background:#fff3d6;color:#3a2504;border-color:#e0b04a}
+.mc.ok .fbk{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 40%,transparent)}
+/* galeri coverflow */
+.gal{padding-inline:calc(50% - min(220px,41%));perspective:1200px;padding-block:20px 18px}
+.gal figure{transition:transform .25s ease,filter .25s;transform-origin:center}
+/* kuis: waktu & beruntun */
+.qmeta{display:flex;gap:10px;align-items:center}
+.ring{width:48px;height:48px;position:relative}
+.ring svg{width:48px;height:48px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.streak{background:var(--mace);color:#fff;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.trailc{position:fixed;pointer-events:none;z-index:80;animation:tc .9s ease-out forwards}
+@keyframes tc{to{transform:translate(var(--dx),40px) rotate(160deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-a]{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="in">
+  <a class="brand" href="#beranda"><b>Ternate</b> &amp; <i>Tidore</i></a>
+  <nav class="nav" id="nav" aria-label="Bab">
+   <a href="#lokasi">Lokasi</a><a href="#sumber">Sumber</a><a href="#peta">Peta</a><a href="#islam">Islam</a><a href="#persekutuan">Uli Lima–Siwa</a><a href="#eropa">Eropa</a><a href="#perlawanan">Perlawanan</a><a href="#voc">VOC</a><a href="#tidore">Tidore</a><a href="#silsilah">Silsilah</a><a href="#warisan">Warisan</a><a href="#wawasan">Wawasan</a><a href="#kuis">Kuis</a><a href="#glosarium">Glosarium</a>
+  </nav>
+  <button class="iconb" id="sndBtn" aria-label="Matikan suara" title="Suara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="sndW" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+  <button class="bag" id="bagBtn" aria-label="Buka kantong rempah"><svg viewBox="0 0 24 24"><use href="#ic-clove"/></svg><span id="bagN">0</span>/<span id="bagT">15</span></button>
+ </div>
+ <div class="prog" id="prog"></div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="ic-clove" viewBox="0 0 24 24"><path d="M11 9h2l1 12c0 1.5-4 1.5-4 0z" fill="#ffd9c9"/><circle cx="12" cy="6.5" r="4" fill="#ffd9c9"/><path d="M8.6 4.8 12 1.5l3.4 3.3" fill="none" stroke="#ffd9c9" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+ </defs>
+</svg>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="beranda">
+ <div class="txt">
+  <h1><span class="w t1" style="animation-delay:.1s">Kesultanan</span> <span class="w t1" style="animation-delay:.25s">Ternate</span><br><span class="w" style="animation-delay:.4s;font-size:.55em">dan</span> <span class="w t2" style="animation-delay:.55s">Kesultanan</span> <span class="w t2" style="animation-delay:.7s">Tidore</span></h1>
+  <p class="sub">Dua kesultanan Islam di Kepulauan Rempah yang membuat bangsa-bangsa Eropa berlayar setengah dunia.</p>
+  <div class="row">
+   <a class="btn pri" href="#lokasi">Mulai ekspedisi</a>
+   <span class="hint"><span><span class="mob">Geser gambar &amp; </span>temukan <b>7 titik bercahaya</b></span><span style="white-space:nowrap">· <span id="hotN">0</span>/7</span></span>
+  </div>
+ </div>
+ <div class="scene-wrap" id="sceneWrap">
+  <svg class="scene" id="scene" viewBox="0 -170 1200 930" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustrasi Pulau Ternate dengan Gunung Gamalama dan Pulau Tidore dengan Gunung Kie Matubu, perahu kora-kora, dan kapal Eropa">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a3a"/><stop offset=".45" stop-color="#2d6a7c"/><stop offset=".72" stop-color="#e99a6a"/><stop offset=".86" stop-color="#ffd48a"/></linearGradient>
+    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8aa0"/><stop offset=".4" stop-color="#15607a"/><stop offset="1" stop-color="#0b2a3a"/></linearGradient>
+    <linearGradient id="vT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f5b4c"/><stop offset=".55" stop-color="#3f7a5f"/><stop offset=".56" stop-color="#2a4f43"/><stop offset="1" stop-color="#1f3d35"/></linearGradient>
+    <linearGradient id="vD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c5a55"/><stop offset=".5" stop-color="#3b7770"/><stop offset=".51" stop-color="#27504c"/><stop offset="1" stop-color="#1c3c3a"/></linearGradient>
+    <radialGradient id="sunG"><stop offset="0" stop-color="#fff4cf"/><stop offset=".5" stop-color="#ffd47a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd47a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd48a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd48a" stop-opacity="0"/></linearGradient>
+    <g id="cloud"><ellipse cx="0" cy="0" rx="70" ry="18" fill="#ffe3c2" opacity=".75"/><ellipse cx="-30" cy="-12" rx="34" ry="18" fill="#ffe8cc" opacity=".8"/><ellipse cx="22" cy="-14" rx="40" ry="22" fill="#fff0dc" opacity=".85"/></g>
+    <g id="kora">
+     <path d="M-120 0 Q-80 22 0 22 Q80 22 120 0 L104 -2 Q60 10 0 10 Q-60 10 -104 -2Z" fill="#5a2a18"/>
+     <path d="M-130 -16 Q-118 -6 -112 2" stroke="#5a2a18" stroke-width="6" fill="none" stroke-linecap="round"/>
+     <path d="M130 -18 Q118 -6 112 2" stroke="#5a2a18" stroke-width="6" fill="none" stroke-linecap="round"/>
+     <path d="M-100 -2 h200" stroke="#c9873e" stroke-width="3"/>
+     <g stroke="#3a1a0d" stroke-width="3" stroke-linecap="round"><path d="M-80 4 l-16 26"/><path d="M-50 6 l-16 26"/><path d="M-20 7 l-16 26"/><path d="M10 7 l-16 26"/><path d="M40 6 l-16 26"/><path d="M70 4 l-16 26"/></g>
+     <path d="M-110 30 h220" stroke="#3a1a0d" stroke-width="3"/>
+     <g fill="#2a1408"><circle cx="-80" cy="-10" r="6"/><circle cx="-50" cy="-8" r="6"/><circle cx="-20" cy="-7" r="6"/><circle cx="10" cy="-7" r="6"/><circle cx="40" cy="-8" r="6"/><circle cx="70" cy="-10" r="6"/></g>
+     <path d="M0 -8 V-80" stroke="#3a1a0d" stroke-width="4"/>
+     <path d="M2 -78 L60 -66 L2 -50Z" fill="#ffd47a"/>
+     <path d="M-6 -60 L-50 -16 L-6 -16Z" fill="#e6d3b0"/>
+    </g>
+   </defs>
+   <rect y="-170" width="1200" height="930" fill="url(#sky)"/>
+   <circle cx="610" cy="420" r="170" fill="url(#sunG)"/>
+   <circle cx="610" cy="420" r="52" fill="#fff1c9"/>
+   <g class="drift"><use href="#cloud" x="100" y="150"/><use href="#cloud" x="520" y="90" transform="scale(.8)"/></g>
+   <g class="drift r"><use href="#cloud" x="760" y="200" transform="scale(.7)"/><use href="#cloud" x="300" y="250" transform="scale(.6)"/></g>
+   <!-- Tidore -->
+   <g class="hl">
+    <path d="M650 470 C720 420 830 330 905 290 C918 283 932 283 946 290 C1030 340 1130 420 1240 470Z" fill="url(#vD)"/>
+    <path d="M905 290 C918 283 932 283 946 290 C960 300 972 312 980 322 C950 316 930 330 912 318 C900 310 896 300 905 290Z" fill="#4c8a83" opacity=".7"/>
+    <path d="M760 470 C800 446 840 430 880 430 C930 430 960 450 1000 470Z" fill="#1c3c3a" opacity=".5"/>
+   </g>
+   <!-- Maitara -->
+   <path d="M560 474 C590 440 620 425 645 425 C675 425 700 445 730 474Z" fill="#2f6058"/>
+   <!-- Ternate -->
+   <g class="hl">
+    <g class="smoke" fill="#e7e1d6"><circle cx="300" cy="250" r="16"/><circle cx="300" cy="250" r="14"/><circle cx="300" cy="250" r="18"/></g>
+    <path d="M-40 480 C60 430 180 330 270 266 C288 254 312 254 330 266 C420 330 520 420 640 480Z" fill="url(#vT)"/>
+    <path d="M270 266 C288 254 312 254 330 266 C344 276 356 290 362 300 C330 292 312 310 290 296 C276 288 262 278 270 266Z" fill="#6a8f6a" opacity=".7"/>
+    <path d="M120 480 C200 440 280 420 360 425 C430 428 470 450 520 480Z" fill="#1f3d35" opacity=".45"/>
+   </g>
+   <!-- kedaton & kampung pesisir Ternate -->
+   <g transform="translate(420 452)">
+    <rect x="-38" y="0" width="76" height="18" fill="#f3ead8"/>
+    <path d="M-46 2 L0 -26 L46 2Z" fill="#7b2d26"/><path d="M-30 -12 L0 -38 L30 -12Z" fill="#8c3a2e"/>
+    <rect x="-8" y="6" width="16" height="12" fill="#5a2a18"/>
+    <g fill="#c98f5a"><path d="M60 18 h22 v-12 l-11 -9 -11 9z"/><path d="M-84 18 h22 v-12 l-11 -9 -11 9z"/><path d="M95 18 h18 v-10 l-9 -7 -9 7z"/></g>
+   </g>
+   <rect x="0" y="472" width="1200" height="40" fill="url(#glow)"/>
+   <!-- laut -->
+   <rect x="0" y="474" width="1200" height="290" fill="url(#seaG)"/>
+   <rect x="560" y="476" width="100" height="160" fill="#ffe0a0" opacity=".18"/>
+   <g class="wave" fill="none" stroke="#bfe9f0" stroke-opacity=".45" stroke-width="3"><path d="M0 520 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/></g>
+   <g class="wave b" fill="none" stroke="#bfe9f0" stroke-opacity=".3" stroke-width="3"><path d="M-240 600 q40 -12 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/></g>
+   <!-- kapal Eropa -->
+   <g class="sail-in"><g class="bob d2" id="ship">
+    <g transform="translate(1000 500) scale(.62)">
+     <path d="M-90 0 L90 0 L70 34 L-70 34Z" fill="#3a2414"/><path d="M-96 -6 h192 v8 h-192z" fill="#7a4a24"/>
+     <path d="M-90 -6 L-110 -40 L-70 -6Z" fill="#3a2414"/>
+     <path d="M0 -6 V-150 M-55 -6 V-110 M55 -6 V-120" stroke="#2a1608" stroke-width="5"/>
+     <path d="M-36 -140 Q0 -128 36 -140 L40 -70 Q0 -60 -40 -70Z" fill="#f4ecdc"/>
+     <path d="M-34 -64 Q0 -54 34 -64 L36 -20 Q0 -12 -36 -20Z" fill="#efe4cf"/>
+     <path d="M-4 -128 h8 v-6 h-8z M-14 -106 h28 v8 h-28z M-4 -120 h8 v28 h-8z" fill="#c0392b"/>
+     <path d="M-80 -100 L-30 -84 L-80 -70Z" fill="#f4ecdc"/><path d="M75 -110 L110 -96 L75 -82Z" fill="#f4ecdc"/>
+     <path d="M0 -150 l28 6 -28 6z" fill="#c0392b"/>
+    </g>
+   </g></g>
+   <!-- kora-kora -->
+   <g transform="translate(290 560) scale(.9)"><g class="bob"><use href="#kora"/></g></g>
+   <g transform="translate(800 620) scale(.62)"><g class="bob d2"><use href="#kora"/></g></g>
+   <!-- pohon cengkih -->
+   <g transform="translate(70 760)">
+    <path d="M10 0 C14 -80 6 -150 24 -230" stroke="#4a2a18" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <path d="M20 -160 C60 -190 90 -200 120 -230" stroke="#4a2a18" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <g fill="#1f5b3d"><circle cx="20" cy="-260" r="70"/><circle cx="110" cy="-250" r="56"/><circle cx="-40" cy="-220" r="50"/><circle cx="70" cy="-300" r="52"/></g>
+    <g fill="#2f7a4f"><circle cx="40" cy="-280" r="44"/><circle cx="120" cy="-270" r="30"/><circle cx="-20" cy="-245" r="30"/></g>
+    <g fill="#d64933"><circle cx="0" cy="-230" r="5"/><circle cx="10" cy="-226" r="5"/><circle cx="5" cy="-238" r="5"/><circle cx="95" cy="-230" r="5"/><circle cx="105" cy="-226" r="5"/><circle cx="100" cy="-238" r="5"/><circle cx="60" cy="-290" r="5"/><circle cx="70" cy="-286" r="5"/><circle cx="64" cy="-296" r="5"/><circle cx="-40" cy="-205" r="5"/><circle cx="-32" cy="-201" r="5"/></g>
+   </g>
+   <!-- titik interaktif -->
+   <g id="hots"></g>
+  </svg>
+ </div>
+ <div class="wavebot"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 22 Q75 4 150 22 T300 22 T450 22 T600 22 T750 22 T900 22 T1050 22 T1200 22 V40 H0Z" fill="var(--bg)"/></svg></div>
+</section>
+
+<!-- ============ LOKASI ============ -->
+<section class="band" id="lokasi">
+ <div class="wrap">
+  <div class="g2">
+   <div data-a="left">
+    <span class="kick">Bab 1 · Lokasi</span>
+    <h2>Mutiara di Kepulauan Rempah</h2>
+    <p class="lead">Kesultanan Ternate dan Kesultanan Tidore adalah dua dari empat kesultanan Islam di Maluku. Dua lainnya adalah Kesultanan Bacan dan Kesultanan Jailolo.</p>
+    <p>Kepulauan Maluku terletak di antara Sulawesi dan Papua. Namun, yang membuat kedua kesultanan ini sangat penting <b>bukan terutama letaknya yang strategis</b>, melainkan kedudukannya sebagai <b>penghasil rempah-rempah terbesar</b>, terutama cengkih dan pala. Karena itu Maluku dijuluki <b>The Spice Islands</b> (Kepulauan Rempah-rempah).</p>
+    <p>Rempah-rempah adalah komoditas utama perdagangan dunia saat itu. Pedagang dari Nusantara sendiri maupun dari Eropa, yaitu Portugis, Belanda, Spanyol, dan Inggris, berdatangan ke Maluku.</p>
+   </div>
+   <div data-a="right">
+    <div class="spice">
+     <button class="flip" data-flip="sp"><div class="fi"><div class="fa"><img src="img/cengkih.webp" alt="Bunga cengkih kering" loading="lazy"><span>Cengkih · ketuk</span></div><div class="fbk"><b>Cengkih</b>Kuncup bunga yang dikeringkan. Raja Ternate Zainal Abidin bahkan dikenal sebagai <i>Sultan Bualawa</i>, artinya Sultan Cengkih. Cengkih dari Makian pernah memicu perang dengan Portugis (1555).</div></div></button>
+     <button class="flip" data-flip="sp"><div class="fi"><div class="fa"><img src="img/pala.webp" alt="Buah pala terbelah memperlihatkan biji dan fuli merah" loading="lazy"><span>Pala · ketuk</span></div><div class="fbk"><b>Pala</b>Biji pala dan selaput merahnya (fuli) sama-sama diburu pedagang. Bersama cengkih, pala menjadikan Maluku tujuan utama jalur rempah dunia.</div></div></button>
+    </div>
+   </div>
+  </div>
+
+  <div class="facts" data-a="up">
+   <div class="fact"><div class="n" data-count="1257">0</div><span>Ternate didirikan oleh Baab Mashur Malamo, sekaligus raja (kolano) pertamanya</span></div>
+   <div class="fact td"><div class="n" data-count="1322">0</div><span>Kesultanan Tidore berdiri, berpusat di Pulau Tidore, Maluku Utara</span></div>
+   <div class="fact m"><div class="n" data-count="4">0</div><span>kesultanan Islam di Maluku: Ternate, Tidore, Bacan, Jailolo</span></div>
+   <div class="fact"><div class="n" data-count="72">0</div><span>pulau dikuasai Ternate pada masa Sultan Baabullah</span></div>
+  </div>
+
+  <h3 style="margin-top:44px" data-a="up">Empat gunung, empat kesultanan <span class="reward" data-rw="kie">+1 cengkih</span></h3>
+  <p data-a="up">Hikayat Ternate menyebut <i>Moeloka</i> (Maluku) terdiri atas Ternate, Tidore, Jailolo, dan Bacan. Ketuk keempat gunung untuk membuka keterangannya.</p>
+  <div class="kie" id="kie" data-a="up"></div>
+
+  <div class="arrive">
+   <div class="arr-map" data-a="left"><svg id="arrMap" viewBox="0 0 1000 667" aria-label="Peta pelayaran para pendatang ke Maluku"><rect width="1000" height="667" fill="#0d4157"/><g id="arrLand"></g><g id="arrTrail"></g><g id="arrPin"></g><g id="arrShip"></g></svg></div>
+   <div data-a="right">
+    <h3>Siapa saja yang berlayar ke Maluku? <span class="reward" data-rw="datang">+1 cengkih</span></h3>
+    <p style="color:var(--mut);margin:0">Ketuk setiap pendatang dan lihat kapalnya berlayar menuju Kepulauan Rempah.</p>
+    <div class="arr-btns" id="arrBtns"></div>
+    <div class="card" id="arrInfo" style="min-height:150px"><b>Pilih pendatang</b><p style="margin:.3em 0 0;color:var(--mut)">Rutenya akan tergambar di peta.</p></div>
+   </div>
+  </div>
+
+  <div class="g2" style="margin-top:30px">
+   <div class="card" data-a="up">
+    <h3 style="color:var(--gold2)">Kesultanan Ternate</h3>
+    <p>Didirikan <b>Baab Mashur Malamo</b> pada <b>1257</b>. Berperan penting di kawasan timur Nusantara antara abad XIII hingga XVII. Pada masa jayanya wilayahnya membentang dari Maluku, Sulawesi Utara, Timur, dan Tengah, bagian selatan Kepulauan Filipina, hingga Kepulauan Marshall di Pasifik.</p>
+   </div>
+   <div class="card" data-a="up">
+    <h3 style="color:var(--tid2)">Kesultanan Tidore</h3>
+    <p>Berdiri tahun <b>1322</b>. Pada masa jayanya (sekitar abad XVI–XVIII) menguasai sebagian besar Halmahera Selatan, Pulau Buru, Ambon, dan pulau-pulau di pesisir Papua Barat. Raja pertama bergelar sultan adalah <b>Caliati (Jamaluddin)</b>, memerintah 1495–1512. Sejarawan Belanda F.S.A. de Clercq mencatat tahun 1334 Tidore dipimpin <b>Hasan Syah</b>.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ SUMBER ============ -->
+<section class="band dark" id="sumber">
+ <div class="wrap">
+  <span class="kick" data-a="up">Bab 2 · Sumber sejarah</span>
+  <h2 data-a="up">Berkas detektif sejarah</h2>
+  <p class="lead" data-a="up">Dari mana kita tahu kisah Ternate dan Tidore? Dari naskah Nusantara, hikayat setempat, dan catatan orang Eropa. Balik ketujuh berkas di bawah. <span class="reward" data-rw="sumber">+1 cengkih</span></p>
+  <div class="files" id="files"></div>
+
+  <div class="calc">
+   <div class="card" data-a="left">
+    <h3>Kalkulator detektif: kapan Islam masuk ke Maluku? <span class="reward" data-rw="kalk">+1 cengkih</span></h3>
+    <p style="color:var(--mut)">Tidak ada informasi pasti kapan Islam pertama masuk ke Maluku. Dua orang Portugis memberi petunjuk. Pilih saksi, lalu geser tahun kedatangannya.</p>
+    <div class="seg" id="witness"><button class="on" data-w="pires">Tomé Pires</button><button data-w="galvao">Antonio Galvão</button></div>
+    <p id="wsay" style="margin-top:12px"></p>
+    <label for="wyear" style="font-weight:700">Tahun saksi berada di Maluku: <span id="wyv"></span></label>
+    <input type="range" id="wyear">
+    <div id="wgap" class="seg" style="margin-top:6px"></div>
+   </div>
+   <div class="card" data-a="right" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="eq" id="weq"></div>
+    <div class="bigyear" id="wres">1462</div>
+    <p style="color:var(--mut);margin:0">perkiraan Islam mulai masuk ke Maluku</p>
+    <p style="font-weight:700;margin-top:16px">Coba kedua saksi. Keduanya menunjuk ke masa yang sama, yaitu sekitar…</p>
+    <div class="opts" id="wq"></div>
+    <div class="fb" id="wfb"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PETA ============ -->
+<section class="band dark" id="peta" style="background:#0b2d3c">
+ <div class="wrap">
+  <span class="kick" data-a="up">Peta interaktif</span>
+  <h2 data-a="up">Jelajahi peta Kepulauan Rempah</h2>
+  <p class="lead" data-a="up">Pilih lapisan peta, seret untuk menggeser, cubit atau pakai tombol + − untuk memperbesar, lalu ketuk penanda. Buka kelima lapisan. <span class="reward" data-rw="peta">+1 cengkih</span></p>
+  <div class="layers" id="layers" data-a="up"></div>
+  <div class="mapgrid">
+   <div class="mapbox" id="mapbox">
+    <svg id="map" viewBox="0 0 1000 750" aria-label="Peta interaktif"><g id="mSea"></g><g id="mLand"></g><g id="mOver"></g><g id="mMk"></g></svg>
+    <div class="ttl" id="mTtl">Memuat peta…</div>
+    <div class="zm"><button id="zIn" aria-label="Perbesar">+</button><button id="zOut" aria-label="Perkecil">−</button><button id="zRe" aria-label="Kembalikan" style="font-size:16px">⟲</button></div>
+    <div class="legend" id="mLeg"></div>
+   </div>
+   <div class="mpanel">
+    <div class="info" id="mInfo"><h3>Pilih penanda</h3><p>Ketuk titik di peta atau nama tempat di bawah.</p></div>
+    <div><b style="font-size:14px;color:#b2cdd4">Tempat di lapisan ini</b><div class="mlist" id="mList"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ ISLAM ============ -->
+<section class="band" id="islam">
+ <div class="wrap">
+  <span class="kick" data-a="up">Bab 3 · Masuknya Islam</span>
+  <h2 data-a="up">Dari pedagang Arab ke Sultan Cengkih</h2>
+  <p class="lead" data-a="up">Ternate resmi memeluk Islam pada pertengahan abad XV. Tetapi banyaknya pedagang Arab di Ternate sejak awal berdirinya (1257) menunjukkan kerajaan ini sudah lebih dulu mengenal Islam. Naiki mesin waktu di bawah untuk mengikuti perjalanannya.</p>
+  <div class="tm" data-a="up">
+   <div class="tm-stage" id="tmStage"><svg id="tmArt" viewBox="0 0 400 300" aria-hidden="true"></svg><div class="tm-yr" id="tmYr"></div></div>
+   <div class="tm-txt">
+    <div class="tm-who" id="tmWho"></div>
+    <p id="tmP"></p>
+    <label for="tmR" style="font-weight:700;font-size:14.5px">Geser mesin waktu</label>
+    <input type="range" id="tmR" min="0" max="4" step="1" value="0">
+    <div class="tm-ticks" id="tmTicks"></div>
+    <button class="btn sm" id="tmPlay">Putar otomatis</button>
+   </div>
+  </div>
+
+  <div class="reform g2">
+   <div data-a="left">
+    <h3>Pembaruan Sultan Zainal Abidin <span class="reward" data-rw="zain">+1 cengkih</span></h3>
+    <p>Islam berkembang pesat pada masa <b>Sultan Zainal Abidin (1486–1500)</b>, putra Kolano Marhum. Ia belajar langsung kepada <b>Sunan Giri</b> di Jawa sehingga dikenal sebagai <i>Sultan Bualawa</i> (Sultan Cengkih). Langkah-langkahnya kemudian diikuti kesultanan lain di Maluku.</p>
+    <button class="switch" id="rsw" role="switch" aria-checked="false"><span class="tr"></span><span id="rswl">Sebelum Zainal Abidin</span></button>
+    <p style="color:var(--mut);font-size:14.5px">Geser sakelar untuk melihat perubahannya.</p>
+   </div>
+   <div class="rtab" id="rtab" data-a="right"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PERSEKUTUAN ============ -->
+<section class="band goldb" id="persekutuan">
+ <div class="wrap">
+  <span class="kick" data-a="up">Bab 4 · Persekutuan dagang</span>
+  <h2 data-a="up">Uli Lima lawan Uli Siwa</h2>
+  <p class="lead" data-a="up">Untuk kepentingan perdagangan, Ternate membentuk <b>Uli Lima</b> (persekutuan lima saudara), sedangkan Tidore membentuk <b>Uli Siwa</b> (persekutuan sembilan). Ketuk sebuah wilayah, lalu ketuk persekutuannya. Di komputer kamu juga bisa menyeretnya. <span class="reward" data-rw="uli">+1 cengkih</span></p>
+  <div class="board">
+   <div class="zone t" data-z="lima"><h3>Uli Lima</h3><p class="lead2">Persekutuan lima wilayah, dipimpin Ternate</p><div class="slots"><span class="chip leader">Ternate ★</span></div></div>
+   <div class="zone d" data-z="siwa"><h3>Uli Siwa</h3><p class="lead2">Dipimpin Tidore</p><div class="slots"><span class="chip leader">Tidore ★</span></div></div>
+  </div>
+  <div class="pool" id="pool"></div>
+  <div class="fb" id="ulifb" style="text-align:center"></div>
+  <p class="note" data-a="up" style="background:#ffd57a">Awalnya Ternate dan Tidore hidup berdampingan dengan damai. Konflik baru terjadi ketika para pedagang Eropa mulai datang. Lihat kedua persekutuan ini di <a href="#peta" data-layer="uli" style="color:inherit;font-weight:700">peta lapisan Uli Lima–Uli Siwa</a>.</p>
+ </div>
+</section>
+
+<!-- ============ EROPA ============ -->
+<section class="band" id="eropa">
+ <div class="wrap">
+  <span class="kick" data-a="up">Bab 5 · Kedatangan bangsa Eropa</span>
+  <h2 data-a="up">Ternate–Portugis di satu sisi, Tidore–Spanyol di sisi lain</h2>
+  <p class="lead" data-a="up">Ketuk setiap tahun dan perhatikan ke mana timbangan kekuatan miring. <span class="reward" data-rw="eropa">+1 cengkih</span></p>
+  <div class="scale-wrap">
+   <div class="scalebox" data-a="zoom">
+    <svg viewBox="0 0 600 410" role="img" aria-label="Timbangan kekuatan Ternate dan Portugis melawan Tidore dan Spanyol">
+     <path d="M300 120 L270 380 H330Z" fill="#7b2d26"/><rect x="200" y="378" width="200" height="22" rx="8" fill="#5b231c"/>
+     <g id="beam">
+      <rect x="60" y="112" width="480" height="16" rx="8" fill="#a8700a"/>
+      <circle cx="300" cy="120" r="16" fill="#f2b134" stroke="#5b231c" stroke-width="4"/>
+      <g class="pan" id="panL"><path d="M100 128 L60 250 M100 128 L140 250" stroke="#5b231c" stroke-width="3"/><path d="M40 250 H160 Q150 290 100 290 Q50 290 40 250Z" fill="#f2b134"/><text x="100" y="236" text-anchor="middle" font-family="Lalezar" font-size="26" fill="#5b231c">Ternate</text><text x="100" y="278" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="15" fill="#5b231c">+ Portugis</text></g>
+      <g class="pan" id="panR"><path d="M500 128 L460 250 M500 128 L540 250" stroke="#5b231c" stroke-width="3"/><path d="M440 250 H560 Q550 290 500 290 Q450 290 440 250Z" fill="#1d8a87"/><text x="500" y="236" text-anchor="middle" font-family="Lalezar" font-size="26" fill="#0f5f5d">Tidore</text><text x="500" y="278" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="15" fill="#fff">+ Spanyol</text></g>
+     </g>
+    </svg>
+   </div>
+   <div data-a="right">
+    <div class="years" id="years"></div>
+    <div class="card ev" id="ev"><div class="y">?</div><p>Pilih tahun di atas.</p></div>
+   </div>
+  </div>
+  <h3 style="margin-top:36px" data-a="up">Mengapa Sultan Khairun gelisah? Angkat kedua tutup kartu</h3>
+  <div class="why">
+   <button class="lift" data-a="up"><div class="cover">Alasan 1</div><b>Monopoli perdagangan</b><p style="margin:.3em 0 0">Portugis ingin menguasai seluruh perdagangan rempah sehingga merugikan Ternate. Ini kerap memicu perlawanan, misalnya pada masa Antonio Galvão menjadi gubernur Portugis di Maluku (1536–1540).</p></button>
+   <button class="lift" data-a="up"><div class="cover">Alasan 2</div><b>Mencampuri urusan dalam negeri</b><p style="margin:.3em 0 0">Portugis dan Spanyol sama-sama ingin menguasai wilayah persekutuan kedua kesultanan. Mereka sengaja membina hubungan baik dengan penguasa setempat, lalu ikut campur urusan internal kesultanan.</p></button>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PERLAWANAN ============ -->
+<section class="band clove" id="perlawanan">
+ <div class="wrap">
+  <span class="kick" data-a="up">Bab 6 · Perlawanan</span>
+  <h2 data-a="up">Sultan Khairun dan Sultan Baabullah</h2>
+  <p class="lead" data-a="up">Gulir pelan-pelan. Gambar di samping berganti mengikuti peristiwa. <span class="reward" data-rw="khairun">+1 cengkih</span></p>
+  <div class="scrolly">
+   <div class="sticky" id="stk">
+    <div class="pic on" data-p="0"><img src="img/kedatonT.webp" alt="Kedaton Kesultanan Ternate" loading="lazy"><div class="cap">Kedaton (istana) Kesultanan Ternate. Foto: Wikimedia Commons</div></div>
+    <div class="pic contain" data-p="1"><img src="img/gam1607.webp" alt="Denah kota Gamalama di Ternate tahun 1607" loading="lazy"><div class="cap">Denah kota benteng Gamalama di Ternate, gravir Belanda 1607. Rijksmuseum via Wikimedia Commons</div></div>
+    <div class="pic contain" data-p="2"><img src="img/babullah.webp" alt="Gravir Sultan Baabullah menerima tamu, karya De Bry" loading="lazy"><div class="cap">Sultan Baabullah dalam gravir Theodor de Bry, menggambarkan kunjungan Francis Drake 1579. Wikimedia Commons</div></div>
+    <div class="pic contain" data-p="3"><img src="img/petaB.webp" alt="Peta wilayah pengaruh Ternate pada masa Sultan Baabullah sekitar 1582" loading="lazy"><div class="cap">Wilayah pengaruh Ternate masa Sultan Baabullah (sekitar 1582). Wikimedia Commons</div></div>
+    <div class="pic" data-p="4"><img src="img/tolukko.webp" alt="Benteng Tolukko di Ternate" loading="lazy"><div class="cap">Benteng Tolukko di Ternate, salah satu benteng peninggalan masa persaingan bangsa Eropa. Wikimedia Commons</div></div>
+    <div class="yr" id="stkY">1535</div>
+   </div>
+   <div class="steps" id="steps">
+    <div class="st" data-p="0" data-y="1535"><div class="y">± 1535</div><h3>Sultan Khairun naik takhta</h3><p>Putra Sultan Zainal Abidin ini naik takhta sekitar 1535 (sampai 1570). Ternate makin maju di bidang ekonomi-perdagangan dan politik serta berhasil mempersatukan daerah-daerah di Maluku Utara. Sebelumnya, Sultan Tabarija dikenal sangat kompromis dengan Portugis.</p></div>
+    <div class="st" data-p="0" data-y="1553"><div class="y">1553–1555</div><h3>Konsolidasi lalu perang</h3><p>Tahun 1553 Khairun bersatu dengan para perdana dari Hitu. Tahun 1555 pecah perang karena hasil cengkih dari Makian yang seharusnya diterima Ternate dan Tidore malah harus diberikan kepada penguasa Portugis. Khairun juga menentang pendirian benteng Portugis di Ambon.</p></div>
+    <div class="st" data-p="1" data-y="1570"><div class="y">1565 → 1570</div><h3>Serangan dan pengkhianatan</h3><p>Tahun 1565 Khairun dan rakyatnya menyerang Portugis. Hampir terdesak, Portugis mengajak berunding. Ternyata itu tipu daya: <b>Sultan Khairun dibunuh pada 1570</b>. Kemarahan rakyat Ternate pun memuncak.</p></div>
+    <div class="st" data-p="2" data-y="1575"><div class="y">1570 → 1575</div><h3>Baabullah mengusir Portugis</h3><p>Putra Khairun, <b>Sultan Baabullah (1570–1583)</b>, meneruskan perlawanan dan berhasil mengusir Portugis dari Ternate. Portugis menyingkir ke Ambon, lalu ke Timor (1578), dan diizinkan raja Tidore membangun benteng (1578).</p>
+     <div class="compare"><div><b>1575</b>tahun pengusiran menurut buku sekolah</div><div><b>28 Des 1577</b>menurut buku SNI dan IDAS</div></div>
+     <p style="font-size:14px;margin-top:8px;color:var(--mut)">Sumber sejarah bisa berbeda. Sejarawan membandingkan sumber sebelum menyimpulkan.</p></div>
+    <div class="st" data-p="2" data-y="1579"><div class="y">1579</div><h3>Francis Drake singgah</h3><p>Serikat dagang Inggris di bawah Francis Drake, yang sedang berlayar keliling dunia, tiba di Ternate dan diterima Sultan Baabullah. Utusan dari Jawa, Melayu, dan terutama Johor juga datang.</p></div>
+    <div class="st" data-p="3" data-y="1580"><div class="y">Puncak</div><h3>“Penguasa 72 Pulau”</h3><p>Baabullah memperluas wilayah hingga Sulawesi, Bima, dan Mindanao, serta diakui sampai Manado, Sangihe, dan Nusa Tenggara. Ia menganggap dirinya kaisar seluruh wilayah itu.</p>
+     <div class="count72"><span id="c72">0</span> pulau</div><div class="isl72" id="isl72"></div></div>
+    <div class="st" data-p="4" data-y="1583"><div class="y">1583</div><h3>Baabullah wafat</h3><p>Penyebab wafatnya masih diperdebatkan. Ia digantikan putranya, Sultan Said (Said Barkat). Kemenangan Baabullah tahun 1575 adalah <b>kemenangan pertama pribumi Nusantara atas kekuatan Barat</b>.</p></div>
+   </div>
+  </div>
+  <div class="game" id="game">
+   <h3>Permainan: Usir Portugis dari Ternate! <span class="reward" data-rw="usir">+1 cengkih</span></h3>
+   <p>Jadilah pasukan kora-kora Sultan Baabullah. Ketuk kapal Portugis sebelum mencapai pantai Ternate. Usir 15 kapal untuk menang; kamu punya 3 nyawa.</p>
+   <div class="arena" id="arena">
+    <svg id="arenaSvg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice"><g id="arWaves"></g>
+     <g transform="translate(400 225)"><ellipse rx="120" ry="70" fill="#e9dcc0"/><ellipse rx="108" ry="60" fill="#3f7a5f"/><path d="M-70 30 L0 -70 Q8 -78 16 -70 L80 30Z" fill="#2f5b4c"/><path d="M0 -70 Q8 -78 16 -70 L10 -54 L0 -60Z" fill="#cfe3d2"/><g transform="translate(-30 30)"><rect x="-18" y="-8" width="36" height="14" fill="#f3ead8"/><path d="M-24 -6 L0 -24 L24 -6Z" fill="#7b2d26"/></g><text y="62" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="16" fill="#06202b">Ternate</text></g>
+     <g id="arShips"></g><g id="arFx"></g></svg>
+    <div class="hud"><span>Terusir <b id="gHit">0</b>/15</span><span id="gLife"></span></div>
+    <div class="gover" id="gOver"><div><h3 id="gTitle">Siap berperang?</h3><p id="gMsg">Tahun 1570. Sultan Khairun baru saja dibunuh. Rakyat Ternate bangkit di bawah Sultan Baabullah.</p><button class="btn pri" id="gStart">Mulai permainan</button></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ VOC ============ -->
+<section class="band" id="voc">
+ <div class="wrap">
+  <span class="kick" data-a="up">Bab 7 · Masuknya VOC</span>
+  <h2 data-a="up">Reaksi berantai: dari bantuan menjadi cengkeraman</h2>
+  <p class="lead" data-a="up">Kekalahan Portugis justru membuka pintu bagi Belanda. Tekan tombol dan lihat bagaimana satu peristiwa mendorong peristiwa berikutnya. <span class="reward" data-rw="voc">+1 cengkih</span></p>
+  <button class="btn pri" id="push" data-a="up">Dorong domino pertama</button>
+  <div class="chain" id="chain"></div>
+  <div class="cost" id="cost" style="display:none">
+   <div class="plus"><h3 style="color:var(--ok)">Yang didapat Ternate</h3><p>Dengan bantuan Belanda, Ternate berhasil menahan serangan Spanyol.</p></div>
+   <div class="minus"><h3 style="color:var(--no)">Harga yang dibayar</h3><p>Monopoli VOC, Belanda perlahan menguasai Ternate, dan perlawanan rakyat Maluku terhadap monopoli selalu gagal. Sejak itu Ternate berada di bawah pengaruh Belanda.</p></div>
+  </div>
+  <div class="g2" style="margin-top:30px">
+   <figure class="photo" data-a="left" style="aspect-ratio:4/3"><img src="img/oranje.webp" alt="Gerbang Benteng Oranje di Ternate" loading="lazy"><figcaption>Gerbang Benteng Oranje, Ternate: benteng pertama Belanda di Nusantara (1607). Wikimedia Commons</figcaption></figure>
+   <figure class="photo" data-a="right" style="aspect-ratio:4/3"><img src="img/gam1599.webp" alt="Gravir Gamalama di Pulau Ternate tahun 1599" loading="lazy"><figcaption>Gamalama di Pulau Ternate dalam gravir Belanda tahun 1599, tahun kapal Belanda pertama tiba. Rijksmuseum via Wikimedia Commons</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- ============ TIDORE ============ -->
+<section class="band teal" id="tidore">
+ <div class="wrap">
+  <span class="kick" data-a="up">Bab 8 · Tidore</span>
+  <h2 data-a="up">Tidore: kesultanan paling merdeka di Maluku</h2>
+  <div class="g2">
+   <div data-a="left">
+    <p class="lead">Sultan Mansur dari Tidore menerima Spanyol sebagai sekutu pada <b>1521</b> untuk mengimbangi Ternate yang bersekutu dengan Portugis.</p>
+    <p>Spanyol mundur dari Maluku pada <b>1663</b> karena protes Portugis yang menganggap Spanyol melanggar Perjanjian Tordesillas 1494. Sejak itu Tidore menjadi <b>kesultanan paling independen di Maluku</b>. Di bawah <b>Sultan Saifuddin (1657–1689)</b>, Tidore menolak penguasaan VOC dan tetap merdeka hingga akhir abad XVIII.</p>
+    <div class="portrait card" style="margin-top:18px">
+     <img src="img/nuku.webp" alt="Gambar Sultan Nuku dari Tidore" loading="lazy">
+     <div><h3 style="color:#8ff1e8">Sultan Nuku (1738–1805)</h3><p style="margin:0">Pada masanya Tidore mencapai kejayaan. Seperti Baabullah di Ternate, Nuku <b>anti-imperialis</b>. Karena sikap ini, pengaruh budaya Portugis dan Belanda lebih berpusat di luar Ternate dan Tidore, misalnya di Ambon yang menjadi pusat penyebaran Katolik dan Protestan, sedangkan Islam lebih berkembang di Maluku Utara.</p></div>
+    </div>
+   </div>
+   <div data-a="right">
+    <figure class="photo" style="aspect-ratio:4/3"><img src="img/kedatonTd.webp" alt="Kedaton Kesultanan Tidore dengan Gunung Kie Matubu di belakangnya" loading="lazy"><figcaption>Kedaton Kesultanan Tidore di Soasio. Foto: Wikimedia Commons</figcaption></figure>
+    <h3 style="margin-top:22px">Empat kerajaan Raja Ampat <span class="reward" data-rw="tidore">+1 cengkih</span></h3>
+    <p style="font-size:15px">Menurut sumber Kesultanan Tidore, sekitar <b>1443</b> Sultan Tidore X, <b>Sultan Ibnu Mansur</b>, mengangkat putra Sultan Bacan menjadi raja sekaligus menantunya. Di bawah pemerintahannya berkembang empat kerajaan di Kepulauan Raja Ampat. Ketuk keempatnya.</p>
+    <div class="rja" id="rja"><button>Salawati</button><button>Misool</button><button>Sailolof</button><button>Waigeo</button></div>
+    <p style="font-size:14px;margin-top:10px">Lihat wilayahnya di <a href="#peta" data-layer="tidore" style="color:#8ff1e8;font-weight:700">peta lapisan Wilayah Tidore</a>.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ SILSILAH ============ -->
+<section class="band tint" id="silsilah">
+ <div class="wrap">
+  <span class="kick" data-a="up">Bab 9 · Para penguasa</span>
+  <h2 data-a="up">Tangga para kolano dan sultan</h2>
+  <p class="lead" data-a="up">Ketuk nama untuk membaca perannya. Perhatikan pergantian gelar dari <i>kolano</i> (raja) menjadi <i>sultan</i>.</p>
+  <div class="dyn">
+   <div data-a="left"><h3 style="color:var(--gold2)">Ternate</h3><div class="ladder" style="--c:var(--gold)" id="ladT"></div></div>
+   <div data-a="right"><h3 style="color:var(--tid2)">Tidore</h3><div class="ladder" style="--c:var(--tid)" id="ladD"></div></div>
+  </div>
+  <h3 style="margin-top:40px" data-a="up">Permainan pasangan tokoh <span class="reward" data-rw="memori">+1 cengkih</span></h3>
+  <p data-a="up">Balik dua kartu. Jika tokoh dan perannya cocok, kartu tetap terbuka. Langkah: <b id="memMv">0</b> · Pasangan: <b id="memOk">0</b>/6</p>
+  <div class="mem" id="mem" data-a="up"></div>
+  <div class="fb" id="memFb"></div>
+ </div>
+</section>
+
+<!-- ============ WARISAN ============ -->
+<section class="band dark" id="warisan">
+ <div class="wrap">
+  <span class="kick" data-a="up">Bab 10 · Warisan</span>
+  <h2 data-a="up">Jejak yang masih bisa dikunjungi</h2>
+  <p class="lead" data-a="up">Masa kejayaan Ternate memang runtuh sejak pertengahan abad XVII, tetapi pengaruhnya terasa berabad-abad kemudian. Geser galeri dan ketuk foto untuk memperbesar.</p>
+  <div class="gal" id="gal" data-a="up"></div>
+  <div class="arrows"><button data-gx="-1" aria-label="Sebelumnya" style="color:#fff">‹</button><button data-gx="1" aria-label="Berikutnya" style="color:#fff">›</button></div>
+  <div class="legacy">
+   <div class="card" data-a="up"><h3>Agama</h3><p style="margin:0">Ternate berperan besar dalam pengislaman dan pengenalan syariat Islam di timur Nusantara dan selatan Filipina.</p></div>
+   <div class="card" data-a="up"><h3>Pemerintahan</h3><p style="margin:0">Bentuk organisasi kesultanan dan penerapan syariat Islam dari Sultan Zainal Abidin menjadi standar semua kesultanan di Maluku, hampir tanpa perubahan berarti.</p></div>
+   <div class="card" data-a="up"><h3>Adat &amp; bahasa</h3><p style="margin:0">Ternate berandil besar terhadap kebudayaan timur Nusantara, khususnya Sulawesi (utara dan pesisir timur) dan Maluku, dalam adat istiadat dan bahasa.</p></div>
+  </div>
+  <p class="quote" data-a="up">Kemenangan Ternate tahun 1575 menunda penjajahan Barat atas Nusantara selama 100 tahun.</p>
+  <p data-a="up" style="color:var(--mut)">Pendapat Buya Hamka, yang juga menilai kemenangan itu memperkokoh kedudukan Islam.</p>
+ </div>
+</section>
+
+<!-- ============ WAWASAN ============ -->
+<section class="band" id="wawasan">
+ <div class="wrap">
+  <span class="kick" data-a="up">Wawasan tambahan</span>
+  <h2 data-a="up">Kerajaan Islam di Kalimantan, Papua, dan Nusa Tenggara</h2>
+  <p class="lead" data-a="up">Ramainya jalur rempah yang melintasi Laut Jawa hingga Maluku ikut mempercepat penyebaran Islam ke wilayah lain.</p>
+  <div class="tabs" id="tabs" data-a="up"><button class="on" data-t="0">Kalimantan</button><button data-t="1">Papua</button><button data-t="2">Nusa Tenggara</button></div>
+  <div class="tabp on card"><h3>Kalimantan</h3><div class="g3" style="margin-top:10px"><div><b>Kesultanan Banjar</b><br>1526–1905</div><div><b>Kesultanan Sambas</b><br>1675</div><div><b>Kesultanan Kutai Kartanegara</b><br>1300</div><div><b>Kesultanan Pontianak</b><br>1771</div></div></div>
+  <div class="tabp card"><h3>Papua</h3>
+   <p><b>Pendapat 1 (lisan):</b> sekitar 1360 Islam disebarkan mubalig asal Aceh, Abdul Gafar, yang berdakwah selama 14 tahun. Sumbernya penuturan Muhammad Sidik Bauwer, putra bungsu Raja Rumbati XVI.</p>
+   <p><b>Pendapat 2:</b> di Fakfak, Islam dibawa pedagang Bugis bernama Haweten Attamimi dari Sulawesi Selatan.</p>
+   <p><b>Pendapat 3 (tertulis):</b> Islam berasal dari Bacan, ketika diperintah Sultan Muhammad al-Bakir. Raja Bacan pertama yang masuk Islam adalah Zaenal Abidin (1521). Bacan meluaskan wilayah hingga Semenanjung Onin, Fakfak (1606).</p>
+   <p><b>Bukti:</b> makam Islam di Distrik Waigeo, tradisi lisan, naskah kuno di masjid-masjid lama Raja Ampat, manuskrip berhuruf Arab di Fakfak (termasuk mushaf Al-Qur'an tulisan tangan di atas kulit kayu), dan <b>Masjid Patimburak</b> di tepi Teluk Kokas, Fakfak.</p></div>
+  <div class="tabp card"><h3>Nusa Tenggara</h3>
+   <p><b>Lombok:</b> Islam masuk sekitar abad XVI, dibawa <b>Sunan Perapen</b>, putra Sunan Giri. Kerajaan Islam terkuat adalah <b>Selaparang</b>; armada lautnya pernah mengusir Belanda sekitar 1667–1668, tetapi kerajaan ini dihancurkan ekspedisi prajurit Karangasem, Bali, tahun 1772.</p>
+   <p><b>Sumbawa:</b> Islam datang melalui mubalig dari Makassar sekitar 1540–1550.</p>
+   <p><b>Bima:</b> raja pertama yang memeluk Islam adalah Ruma Ta Bata Wada, bergelar Sultan Abdul Kadir (Sultan Bima I). Hubungannya dengan Gowa sangat baik, tetapi Bima mundur ketika perlawanan Sultan Hasanuddin dipatahkan Belanda.</p></div>
+ </div>
+</section>
+
+<!-- ============ KUIS ============ -->
+<section class="band dark" id="kuis">
+ <div class="wrap quiz" id="quiz"></div>
+</section>
+
+<!-- ============ GLOSARIUM ============ -->
+<section class="band tint" id="glosarium">
+ <div class="wrap">
+  <span class="kick">Glosarium</span>
+  <h2>Kamus kecil Kepulauan Rempah</h2>
+  <input class="search" id="gq" type="search" placeholder="Cari istilah, misalnya kolano" aria-label="Cari istilah">
+  <div class="gloss" id="gloss"></div>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:40px">
+ <div class="wrap g2">
+  <div><b style="color:#fff">Sumber materi</b>
+   <ul><li>Bahan ajar Sejarah kelas X: Kerajaan Ternate dan Tidore</li><li>Indonesia dalam Arus Sejarah (IDAS), Jilid 3: Kesultanan Ternate dan Tidore</li><li>Sejarah Nasional Indonesia (SNI), Jilid III: Kerajaan Ternate dan Tidore</li></ul>
+  </div>
+  <div><b style="color:#fff">Foto</b>
+   <p style="margin:6px 0 0">Seluruh foto dan gravir berasal dari Wikimedia Commons (lisensi bebas; gravir 1599 dan 1607 koleksi Rijksmuseum). Ilustrasi pemandangan, ikon, dan peta digambar khusus untuk halaman ini; garis pantai peta dari data Natural Earth (geo-maps).</p>
+  </div>
+ </div>
+</footer>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="box">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 id="dTitle" style="margin:0">Kantong rempah</h3><button class="btn sm" id="dClose">Tutup</button></div>
+ <p style="color:var(--mut);margin:.4em 0 0">Kumpulkan 15 butir cengkih dengan menyelesaikan tugas di tiap bab.</p>
+ <ul class="tasks" id="tasks"></ul>
+ <button class="btn sm" id="dReset" style="margin-top:14px">Mulai ulang</button>
+</div></div>
+<div class="toast" id="toast"><svg viewBox="0 0 24 24"><use href="#ic-clove"/></svg><span id="toastT"></span></div>
+<div class="lb" id="lb"><button aria-label="Tutup">×</button><div><img alt=""><p></p></div></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- kantong cengkih ---------- */
+const TASKS=[['kie','Buka keempat gunung Kie Raha','#lokasi'],['datang','Lihat keenam pendatang berlayar ke Maluku','#lokasi'],['sumber','Balik ketujuh berkas sumber sejarah','#sumber'],['kalk','Pecahkan kalkulator detektif','#sumber'],['peta','Buka kelima lapisan peta','#peta'],['zain','Lihat pembaruan Zainal Abidin','#islam'],['uli','Susun Uli Lima dan Uli Siwa','#persekutuan'],['eropa','Ketuk semua tahun di timbangan','#eropa'],['khairun','Ikuti kisah sampai 72 pulau','#perlawanan'],['usir','Menangkan permainan Usir Portugis','#perlawanan'],['voc','Jatuhkan semua domino VOC','#voc'],['tidore','Temukan empat kerajaan Raja Ampat','#tidore'],['silsilah','Baca semua tokoh di tangga penguasa','#silsilah'],['memori','Selesaikan permainan pasangan tokoh','#silsilah'],['kuis','Raih nilai 70 atau lebih di kuis','#kuis']];
+let got=new Set();try{got=new Set(JSON.parse(localStorage.getItem('tt-bag')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tt-bag',JSON.stringify([...got]))}catch(e){}};
+function renderBag(){
+ $('#bagN').textContent=got.size;
+ $$('[data-rw]').forEach(el=>{const g=got.has(el.dataset.rw);el.classList.toggle('got',g);el.textContent=g?'✓ cengkih didapat':'+1 cengkih'});
+ $('#tasks').innerHTML=TASKS.map(([k,t,h])=>`<li class="${got.has(k)?'done':''}"><span class="ck"><svg viewBox="0 0 24 24"><use href="#ic-ok"/></svg></span><a href="${h}">${t}</a></li>`).join('');
+}
+let tTimer;
+function award(k){if(got.has(k))return;got.add(k);save();renderBag();const b=$('#bagBtn');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+ SFX.coin();const t=TASKS.find(x=>x[0]===k);$('#toastT').textContent=(got.size===TASKS.length?`Lengkap! ${TASKS.length} cengkih terkumpul. `:'+1 cengkih: ')+t[1];$('#toast').classList.add('show');clearTimeout(tTimer);tTimer=setTimeout(()=>$('#toast').classList.remove('show'),2800);
+ if(!RM)burst(14);}
+const drawer=$('#drawer');
+$('#bagBtn').onclick=()=>drawer.classList.add('open');$('#dClose').onclick=()=>drawer.classList.remove('open');
+drawer.addEventListener('click',e=>{if(e.target===drawer||e.target.closest('.tasks a'))drawer.classList.remove('open')});
+$('#dReset').onclick=()=>{got.clear();save();renderBag()};
+renderBag();
+
+/* ================= SUARA ================= */
+var sndOn=true;try{sndOn=localStorage.getItem('tt-snd')!=='0'}catch(e){}
+let AC=null;
+function tone(f,d,type,v,slide,delay){if(!sndOn)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t0=AC.currentTime+(delay||0);const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+d);g.gain.setValueAtTime(v||.06,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d+.02)}catch(e){}}
+const SFX={tap:()=>tone(620,.07,'triangle',.035),flip:()=>tone(380,.12,'triangle',.05,760),ok:()=>{tone(784,.14,'sine',.08);tone(1175,.22,'sine',.07,0,.09)},no:()=>tone(200,.28,'sawtooth',.04,110),
+ win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.07,0,i*.11)),coin:()=>{tone(988,.08,'square',.04);tone(1319,.25,'square',.04,0,.08)},gong:()=>{tone(98,1.6,'sine',.16,85);tone(196,1.2,'sine',.05,0,.02)},
+ tick:()=>tone(1500,.04,'square',.03),knock:i=>tone(260+i*40,.12,'triangle',.08,140),splash:()=>tone(900,.25,'sawtooth',.03,120),whoosh:()=>tone(300,.5,'sine',.05,1200)};
+function sndIcon(){$('#sndW').style.display=sndOn?'':'none';$('#sndBtn').setAttribute('aria-label',sndOn?'Matikan suara':'Nyalakan suara')}
+$('#sndBtn').onclick=()=>{sndOn=!sndOn;try{localStorage.setItem('tt-snd',sndOn?'1':'0')}catch(e){}sndIcon();if(sndOn)SFX.coin()};sndIcon();
+document.addEventListener('click',e=>{const b=e.target.closest('button,a.btn,.hot,.mk');if(!b||b.id==='sndBtn')return;if(b.matches('.flip,.file,.lift,.mc'))SFX.flip();else SFX.tap()},true);
+$('#bagT').textContent=TASKS.length;
+
+
+/* hujan cengkih */
+function burst(n){for(let i=0;i<n;i++){const s=document.createElement('div');s.className='fall';s.style.left=Math.random()*100+'vw';s.style.setProperty('--dx',(Math.random()*120-60)+'px');s.style.setProperty('--rot',(Math.random()*720-360)+'deg');s.style.animationDuration=(2.2+Math.random()*2)+'s';s.style.position='fixed';s.style.zIndex=96;
+ s.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M11 9h2l1 12c0 1.5-4 1.5-4 0z" fill="#8a3a2c"/><circle cx="12" cy="6.5" r="4" fill="#a8473a"/></svg>';document.body.appendChild(s);setTimeout(()=>s.remove(),4600)}}
+
+/* ---------- nav aktif + progres ---------- */
+const secs=$$('main section, body > section');
+const navA=$$('#nav a');
+addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const ioNav=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navA.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){const n=$('#nav');n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>ioNav.observe(s));
+const ioA=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioA.unobserve(e.target)}}),{threshold:.12});
+$$('[data-a]').forEach(el=>ioA.observe(el));
+const ioC=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ioC.unobserve(e.target);const el=e.target,to=+el.dataset.count,st=performance.now(),d=RM?1:1600;
+ const f=t=>{const p=Math.min(1,(t-st)/d);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+$$('[data-count]').forEach(el=>ioC.observe(el));
+
+/* ---------- hero hotspots ---------- */
+const HOTS=[
+ [300,262,'Gunung Gamalama','Gunung api di Pulau Ternate. Pusat Kesultanan Ternate berada di kakinya, menghadap laut.'],
+ [925,292,'Gunung Kie Matubu','Gunung di Pulau Tidore. "Kie" berarti gunung, sehingga persatuan Ternate, Tidore, Bacan, dan Jailolo disebut Maluku Kie Raha (empat gunung).'],
+ [645,438,'Pulau Maitara','Pulau kecil di selat antara Ternate dan Tidore. Dua kesultanan yang bersaing ini sebenarnya bertetangga sangat dekat, dan raja-rajanya masih bersaudara.'],
+ [458,446,'Kedaton Ternate','Kedaton berarti istana. Dari sinilah kolano, lalu sultan, memerintah persekutuan Uli Lima.'],
+ [290,520,'Perahu kora-kora','Perahu dayung panjang bercadik khas Maluku. Raja Ternate XII, Molomatea (1350–1357), bersahabat dengan orang Arab yang memberi petunjuk membuat kapal.'],
+ [1000,420,'Kapal Eropa','Tahun 1512 Portugis tiba di Ternate pada masa Sultan Bayanullah. Spanyol menyusul ke Tidore pada 8 November 1521. Persaingan pun dimulai.'],
+ [100,520,'Pohon cengkih','Cengkih dan pala menjadikan Maluku "The Spice Islands". Inilah alasan utama bangsa Eropa berlayar sejauh ini.']];
+const found=new Set();
+$('#hots').innerHTML=HOTS.map((h,i)=>`<g class="hot" data-i="${i}" tabindex="0" role="button" aria-label="${esc(h[2])}" ${i===5?'':''}><circle class="ring" cx="${h[0]}" cy="${h[1]}" r="16"/><circle class="dot" cx="${h[0]}" cy="${h[1]}" r="11"/></g>`).join('');
+// titik kapal ikut bergerak bersama kapal
+const shipHot=$('#hots .hot[data-i="5"]');$('#ship').appendChild(shipHot);
+let bub;
+function openHot(g){const i=+g.dataset.i,h=HOTS[i];found.add(i);g.classList.add('found');$('#hotN').textContent=found.size;
+ bub?.remove();const wrap=$('#sceneWrap');const r=g.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+ bub=document.createElement('div');bub.className='bubble';bub.innerHTML=`<button class="x" aria-label="Tutup">×</button><b>${esc(h[2])}</b>${esc(h[3])}`;
+ wrap.appendChild(bub);const bw=bub.offsetWidth,bh=bub.offsetHeight;
+ let x=r.left-wr.left+wrap.scrollLeft+r.width/2-bw/2;x=Math.max(wrap.scrollLeft+8,Math.min(x,wrap.scrollLeft+wr.width-bw-8));
+ let y=r.top-wr.top-bh-12;if(y<8)y=r.bottom-wr.top+12;bub.style.left=x+'px';bub.style.top=y+'px';
+ bub.querySelector('.x').onclick=()=>bub.remove();
+ if(found.size===7){$('#toastT').textContent='Hebat! Semua titik di gambar sudah kamu temukan.';$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2600)}}
+$$('.hot').forEach(g=>{g.addEventListener('click',e=>{e.stopPropagation();openHot(g)});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openHot(g)}})});
+$('#sceneWrap').addEventListener('click',e=>{if(!e.target.closest('.bubble'))bub?.remove()});
+if(innerWidth<=760){const w=$('#sceneWrap');$('#scene').setAttribute('viewBox','0 150 1200 610');$('#scene').style.aspectRatio='1200/610';requestAnimationFrame(()=>{w.scrollLeft=(w.scrollWidth-w.clientWidth)*.3})}
+// paralaks
+
+// hujan cengkih ringan di hero
+if(!RM){const hero=$('.hero');let n=0;const iv=setInterval(()=>{if(n++>40)return clearInterval(iv);const s=document.createElement('div');s.className='fall';s.style.left=(Math.random()*40)+'%';s.style.setProperty('--dx',(Math.random()*160+40)+'px');s.style.setProperty('--rot',(Math.random()*600)+'deg');s.style.animationDuration=(6+Math.random()*4)+'s';s.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24"><path d="M11 9h2l1 12c0 1.5-4 1.5-4 0z" fill="#d64933"/><circle cx="12" cy="6.5" r="4" fill="#e8735f"/></svg>';hero.appendChild(s);setTimeout(()=>s.remove(),10500)},700)}
+
+/* ---------- Kie Raha ---------- */
+const KIE=[['Ternate','#f2b134','Pusat Kesultanan Ternate di kaki Gunung Gamalama. Pemimpin Uli Lima dan kesultanan terkuat di timur Nusantara abad XIII–XVII.'],['Tidore','#1d8a87','Berpusat di Pulau Tidore dengan Gunung Kie Matubu. Pemimpin Uli Siwa dan sekutu Spanyol.'],['Bacan','#d64933','Anggota Uli Lima. Menurut sumber tertulis, Islam di Papua berasal dari Bacan. Raja Bacan pertama yang masuk Islam: Zaenal Abidin (1521).'],['Jailolo','#7b5ea7','Di Pulau Halmahera. Termasuk persekutuan Uli Siwa yang dipimpin Tidore.']];
+const openK=new Set();
+$('#kie').innerHTML=KIE.map((k,i)=>`<button class="mt" data-k="${i}" aria-expanded="false"><svg viewBox="0 0 200 190" preserveAspectRatio="xMidYMax slice"><rect width="200" height="190" fill="${k[1]}" opacity=".25"/><path d="M-10 190 L80 ${60+i*8} Q100 ${48+i*8} 120 ${60+i*8} L210 190Z" fill="${k[1]}"/><path d="M80 ${60+i*8} Q100 ${48+i*8} 120 ${60+i*8} L112 ${78+i*8} L100 ${70+i*8} L88 ${80+i*8}Z" fill="#fff" opacity=".55"/><path d="M0 170 Q50 160 100 170 T200 170 V190 H0Z" fill="#16607a"/></svg><span class="lab">${k[0]}</span><span class="more">${k[2]}</span></button>`).join('');
+$$('#kie .mt').forEach(b=>b.onclick=()=>{b.classList.toggle('open');b.setAttribute('aria-expanded',b.classList.contains('open'));openK.add(b.dataset.k);if(openK.size===4)award('kie')});
+$$('[data-flip]').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+
+/* ---------- berkas sumber ---------- */
+const FILES=[['1365','Kitab Nagarakertagama','Naskah Jawa','N','Karya Mpu Prapanca. Menyebut <b>Maluku</b> sebagai Ternate dan membedakannya dengan Ambon. Pada masa Majapahit (abad XIV), pelabuhan Tuban dan Gresik sudah sering berlayar dan berdagang dengan Hitu, Ternate, Tidore, dan Ambon.'],
+ ['Lokal','Hikayat Ternate','Hikayat setempat','H','Menyebut <i>Moeloka</i> (Maluku) berarti Ternate, Tidore, Jailolo, dan Bacan. Juga menyebut raja-raja Maluku sebagai keturunan Ja\'far as-Sadiq dari Arab.'],
+ ['Lokal','Hikayat Bacan','Hikayat setempat','H','Mendukung pengertian bahwa Maluku hanya terdiri atas empat kepulauan itu: Ternate, Tidore, Jailolo, dan Bacan.'],
+ ['Lokal','Hikayat Hitu','Hikayat setempat','H','Menceritakan bahwa yang mengiringi Sultan Zainal Abidin belajar Islam ke Jawa adalah <b>Perdana Menteri Jamilu dari Hitu</b>.'],
+ ['1512–1515','Catatan Tomé Pires','Penjelajah Portugis','P','Ternate didatangi kapal dari Gresik milik Pate Yusuf. Hanya raja Ternate yang bergelar sultan; di Tidore raja disebut <i>kolano</i>. Sultan Ternate sedang berperang dengan mertuanya, Raja Almansor dari Tidore. Islam masuk "50 tahun lalu".'],
+ ['1536–1540','Catatan Antonio Galvão','Gubernur Portugis di Maluku','P','Menyebut Islam masuk ke Maluku 80 atau 90 tahun sebelum kehadirannya, kira-kira 1460–1463. Pada masanya perlawanan terhadap monopoli Portugis kerap terjadi.'],
+ ['1334','Catatan F.S.A. de Clercq','Sejarawan Belanda','B','Mencatat bahwa pada tahun 1334 Tidore dipimpin seseorang bernama <b>Hasan Syah</b>, jauh sebelum Caliati menjadi sultan pertama.']];
+const flipped=new Set();
+$('#files').innerHTML=FILES.map((f,i)=>`<button class="file" data-a="up" data-f="${i}" aria-label="Berkas ${esc(f[1])}"><div class="fi"><div class="fa"><div class="yr">${f[0]}</div><div class="nm">${f[1]}</div><div class="ty"><span>${f[2]}</span><span class="seal">${f[3]}</span></div></div><div class="fbk"><div>${f[4]}</div></div></div></button>`).join('');
+$$('#files .file').forEach(b=>{ioA.observe(b);b.onclick=()=>{b.classList.toggle('on');flipped.add(b.dataset.f);if(flipped.size===7)award('sumber')}});
+
+/* kalkulator */
+const W={pires:{min:1512,max:1515,gaps:[50],say:'Tomé Pires berada di Nusantara tahun 1512–1515 dan berkata Islam masuk ke Maluku "50 tahun lalu".'},galvao:{min:1540,max:1545,gaps:[80,90],say:'Antonio Galvão (di Maluku sekitar 1540–1545) berkata Islam masuk "80 atau 90 tahun" sebelum kehadirannya.'}};
+let wk='pires',wg=50;const wy=$('#wyear');const triedW=new Set();
+function wSet(k){wk=k;const w=W[k];wy.min=w.min;wy.max=w.max;wy.value=w.min;wg=w.gaps[0];$('#wsay').textContent=w.say;
+ $('#wgap').innerHTML=w.gaps.map(g=>`<button class="${g===wg?'on':''}" data-g="${g}">${g} tahun sebelumnya</button>`).join('');
+ $$('#wgap button').forEach(b=>b.onclick=()=>{wg=+b.dataset.g;$$('#wgap button').forEach(x=>x.classList.toggle('on',x===b));wCalc()});
+ $$('#witness button').forEach(b=>b.classList.toggle('on',b.dataset.w===k));triedW.add(k);wCalc()}
+function wCalc(){const y=+wy.value;$('#wyv').textContent=y;$('#weq').textContent=`${y} − ${wg} =`;$('#wres').textContent=y-wg}
+wy.oninput=wCalc;$$('#witness button').forEach(b=>b.onclick=()=>wSet(b.dataset.w));wSet('pires');
+$('#wq').innerHTML=['1360-an','1460-an','1560-an'].map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join('');
+$$('#wq .opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.o==='1460-an';b.classList.add(ok?'ok':'no');
+ if(ok){SFX.ok();$('#wfb').className='fb ok';$('#wfb').textContent='Tepat! Kedua catatan menunjuk sekitar 1460–1465, sesuai dengan masa Kolano Marhum memeluk Islam.';award('kalk')}
+ else{SFX.no();$('#wfb').className='fb no';$('#wfb').textContent='Belum tepat. Coba hitung dengan kedua saksi.';setTimeout(()=>b.classList.remove('no'),600)}});
+
+/* ---------- PETA ---------- */
+const P={T:[127.36,.79],D:[127.43,.67]};
+const LAYERS={
+ rempah:{base:'nus',name:'Jalur rempah Nusantara',desc:'Abad XIV, pada masa Majapahit, pelabuhan Tuban dan Gresik sudah sering berlayar ke Hitu, Ternate, Tidore, dan Ambon. Pedagang muslim dari Arab dan Timur Tengah juga datang mencari cengkih dan pala. Bangsa Eropa masuk melalui Malaka.',
+  leg:[['#ffd47a','Pelabuhan'],['#ff8a73','Jalur rempah']],
+  routes:[[[[101.5,2.4],[106,-3.5],[110.5,-5.8],[112.6,-6.9],[116,-6.6],[119.2,-5.5],[124,-4.6],[128.2,-3.7]],'#ff8a73'],[[[128.2,-3.7],[127.9,-2],[127.4,.6]],'#ff8a73'],[[[128.2,-3.7],[129.9,-4.5]],'#ff8a73'],[[[94.5,5.5],[98,4.5],[101.5,2.4]],'#b2cdd4']],
+  mk:[['Ternate',127.36,.79,'Penghasil cengkih utama dan pusat Kesultanan Ternate.'],['Tidore',127.43,.62,'Pusat Kesultanan Tidore, tetangga sekaligus saingan Ternate.',null,'l'],['Ambon & Hitu',128.18,-3.69,'Hitu dan Ambon sudah menjalin pelayaran dengan Tuban dan Gresik sejak abad XIV. Perdana Menteri Jamilu dari Hitu mengiringi Zainal Abidin ke Jawa.'],['Banda',129.9,-4.53,'Kepulauan penghasil pala. Pada masa Tomé Pires penduduknya sudah banyak yang beragama Islam.'],['Gresik',112.65,-7.16,'Pelabuhan di Jawa Timur. Kapal milik Pate Yusuf dari Gresik berdagang ke Ternate (catatan Tomé Pires). Sunan Giri, guru Zainal Abidin, berada di Giri, Gresik.'],['Tuban',112.05,-6.9,'Pelabuhan Majapahit yang berdagang dengan Maluku sejak abad XIV.',null,'l'],['Makassar',119.42,-5.13,'Pelabuhan transit di jalur menuju Maluku. Mubalig dari Makassar membawa Islam ke Sumbawa.'],['Malaka',102.25,2.2,'Bandar besar di Selat Malaka. Ke sinilah sebagian besar Portugis akhirnya menyingkir.'],['Manila',120.98,14.6,'Pusat Spanyol di Asia. Sultan Said Barkat dan para kaicil diasingkan ke sini (1606).']]},
+ uli:{base:'mal',name:'Kie Raha, Uli Lima & Uli Siwa',desc:'Uli Lima (emas) beranggotakan Bacan, Obi, Seram, Ambon, dan Ternate sebagai pemimpin. Uli Siwa (teal) beranggotakan Makian, Jailolo (Halmahera), Raja Ampat, Kai, dan Papua, dipimpin Tidore.',
+  leg:[['#f2b134','Uli Lima'],['#4fd0c9','Uli Siwa']],
+  mk:[['Ternate ★',127.36,.79,'Pemimpin Uli Lima.','#f2b134'],['Bacan',127.5,-.62,'Anggota Uli Lima; salah satu dari empat kesultanan Maluku Kie Raha.','#f2b134'],['Obi',127.65,-1.55,'Anggota Uli Lima.','#f2b134'],['Seram',129.4,-3.1,'Anggota Uli Lima.','#f2b134'],['Ambon',128.18,-3.69,'Anggota Uli Lima. Kelak menjadi pusat Portugis dan VOC.','#f2b134'],
+   ['Tidore ★',127.43,.66,'Pemimpin Uli Siwa.','#4fd0c9','l'],['Makian',127.4,.33,'Anggota Uli Siwa. Cengkih Makian memicu perang Ternate–Portugis tahun 1555.','#4fd0c9'],['Jailolo',127.48,1.07,'Kesultanan di Halmahera, anggota Uli Siwa.','#4fd0c9'],['Raja Ampat',130.7,-.6,'Anggota Uli Siwa.','#4fd0c9'],['Kai',132.75,-5.6,'Anggota Uli Siwa.','#4fd0c9'],['Papua',133.2,-2.6,'Anggota Uli Siwa.','#4fd0c9']]},
+ baab:{base:'nus',name:'Kekuasaan Sultan Baabullah',desc:'Ternate di bawah Baabullah diakui hingga Sulawesi, Mindanao, Manado, Sangihe, Bima, dan Nusa Tenggara. Garis merah menunjukkan ke mana Portugis menyingkir setelah terusir.',
+  leg:[['#ffd47a','Wilayah pengaruh Ternate'],['#ff8a73','Portugis menyingkir'],['#b2cdd4','Kedatangan Drake 1579']],
+  area:[[127.4,.8,3.2],[124.8,1.5,1.4],[125.5,3.6,.9],[124.3,7.3,2],[121.5,-1.2,2.4],[118.7,-8.5,1],[123,-8.6,1.6]],
+  routes:[[[[127.36,.79],[127.9,-2],[128.18,-3.69]],'#ff8a73'],[[[128.18,-3.69],[126.5,-7],[124.6,-9.4]],'#ff8a73'],[[[141.5,4],[134,2.5],[127.6,.9]],'#b2cdd4']],
+  mk:[['Ternate',127.36,.79,'Pusat kekuasaan Baabullah, "Penguasa 72 Pulau".'],['Manado',124.84,1.49,'Mengakui kekuasaan Baabullah.'],['Sangihe',125.5,3.6,'Mengakui kekuasaan Baabullah.'],['Mindanao',124.3,7.3,'Bagian selatan Filipina, termasuk wilayah pengaruh Ternate.'],['Sulawesi',121.5,-1.2,'Wilayah Ternate mencakup Sulawesi Utara, Timur, dan Tengah.'],['Bima',118.72,-8.46,'Ujung barat wilayah yang diperluas Baabullah.'],['Ambon',128.18,-3.69,'Tempat Portugis pertama kali menyingkir setelah terusir dari Ternate.'],['Timor',124.6,-9.5,'Portugis menyingkir ke selatan dan menguasai Timor tahun 1578.']]},
+ tidore:{base:'mal',name:'Wilayah Kesultanan Tidore',desc:'Pada masa jayanya Tidore menguasai sebagian besar Halmahera Selatan, Pulau Buru, Ambon, dan pulau-pulau di pesisir Papua Barat, termasuk empat kerajaan di Raja Ampat.',
+  leg:[['#4fd0c9','Wilayah Tidore'],['#ffd47a','Situs Islam di Papua']],
+  area:[[127.43,.66,.35],[128.1,-.3,.7],[126.6,-3.35,.65],[128.18,-3.69,.35],[130.6,-.9,.95],[132.3,-2.9,.8]],
+  mk:[['Tidore ★',127.43,.66,'Pusat kesultanan.',null,'l'],['Halmahera Selatan',128.1,-.3,'Sebagian besar dikuasai Tidore.'],['Pulau Buru',126.6,-3.35,'Wilayah Tidore pada masa jaya.'],['Ambon',128.18,-3.69,'Disebut dalam buku sebagai wilayah Tidore pada masa jaya.'],['Waigeo',130.9,-.25,'Satu dari empat kerajaan Raja Ampat. Di Distrik Waigeo ditemukan makam Islam.'],['Salawati',130.95,-1.1,'Kerajaan Raja Ampat.'],['Sailolof',130.75,-1.38,'Kerajaan Raja Ampat.'],['Misool',130.0,-1.9,'Kerajaan Raja Ampat.'],['Fakfak',132.3,-2.92,'Ditemukan manuskrip berhuruf Arab, termasuk mushaf Al-Qur\'an di atas kulit kayu. Bacan meluaskan wilayah ke Semenanjung Onin, Fakfak (1606).','#ffd47a'],['Masjid Patimburak',132.48,-2.7,'Masjid kuno di tepi Teluk Kokas, Fakfak.','#ffd47a']]},
+ pusat:{base:'tt',name:'Ternate & Tidore dari dekat',desc:'Dua pulau gunung api yang hanya dipisahkan selat sempit dan Pulau Maitara. Ketuk istana dan benteng-bentengnya.',
+  leg:[['#ffd47a','Istana & masjid'],['#ff8a73','Benteng'],['#b2cdd4','Gunung & pulau']],
+  mk:[['Gunung Gamalama',127.33,.81,'Gunung api yang membentuk Pulau Ternate.','#b2cdd4'],['Kedaton Ternate',127.389,.792,'Istana Kesultanan Ternate.','#ffd47a'],['Masjid Sultan Ternate',127.386,.786,'Masjid kesultanan, jejak Ternate sebagai pusat Islam di timur Nusantara.','#ffd47a','l'],['Benteng Oranje',127.384,.799,'Dibangun Belanda tahun 1607, benteng pertama mereka di Nusantara.','#ff8a73','l'],['Benteng Tolukko',127.392,.812,'Benteng peninggalan masa persaingan bangsa Eropa di pesisir timur Ternate.','#ff8a73'],['Benteng Kalamata',127.362,.758,'Benteng di selatan Ternate yang menghadap Pulau Maitara dan Tidore.','#ff8a73'],['Benteng Kastela (Gamalama)',127.326,.742,'Benteng utama Portugis di Ternate. Di sinilah Sultan Khairun dibunuh dengan tipu daya (1570). Spanyol merebut benteng Gamalama (Gamulamu) tahun 1606.','#ff8a73'],['Pulau Maitara',127.38,.72,'Pulau kecil di antara Ternate dan Tidore.','#b2cdd4'],['Gunung Kie Matubu',127.4,.66,'Gunung yang membentuk Pulau Tidore.','#b2cdd4'],['Kedaton Tidore',127.442,.66,'Istana Kesultanan Tidore di Soasio.','#ffd47a'],['Halmahera',127.56,.78,'Pulau besar di timur, tempat Kesultanan Jailolo.','#b2cdd4']]}};
+const ORDER=[['rempah','Jalur rempah'],['uli','Uli Lima–Siwa'],['baab','Baabullah'],['tidore','Wilayah Tidore'],['pusat','Ternate–Tidore']];
+const svg=$('#map'),mb=$('#mapbox');let GEO=null,cur=null,BB=null,K=1,vb={x:0,y:0,w:1000,h:750},home=null;const seenL=new Set();
+$('#layers').innerHTML=ORDER.map(([k,n])=>`<button data-l="${k}">${n}</button>`).join('');
+const proj=(lon,lat)=>[(lon-BB[0])*K,(BB[3]-lat)*K];
+function smooth(pts){const n=pts.length;if(n<4)return 'M'+pts.map(p=>p.join(',')).join('L')+'Z';let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+ for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}return d+'Z'}
+let dcl=0;function setVB(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);const s=vb.w/(mb.clientWidth||1000);$$('#mMk .mk').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${s})`));if(!dcl)dcl=requestAnimationFrame(declutter)}
+function declutter(){dcl=0;const gs=$$('#mMk .mk').sort((a,b)=>(b.classList.contains('on')-a.classList.contains('on'))||(a.dataset.i-b.dataset.i));const kept=[];gs.forEach(g=>{const t=g.querySelector('text');t.style.display='';const r=t.getBoundingClientRect();const hit=kept.some(k=>!(r.right+3<k.left||r.left-3>k.right||r.bottom+1<k.top||r.top-1>k.bottom));if(hit&&!g.classList.contains('on'))t.style.display='none';else kept.push(r)})}
+function fit(){const r=mb.getBoundingClientRect();const ar=r.width/r.height||4/3;const W0=BB[4],H0=BB[5];let w=W0,h=W0/ar;if(h<H0){h=H0;w=H0*ar}home={x:(W0-w)/2,y:(H0-h)/2,w,h};vb={...home};setVB()}
+function drawLayer(k){cur=k;seenL.add(k);if(seenL.size===5)award('peta');const L=LAYERS[k],G=GEO[L.base];BB=[...G.b];K=1000/(BB[2]-BB[0]);BB[4]=1000;BB[5]=(BB[3]-BB[1])*K;
+ $$('#layers button').forEach(b=>{b.classList.toggle('on',b.dataset.l===k);b.classList.toggle('seen',seenL.has(b.dataset.l))});
+ $('#mSea').innerHTML=`<rect x="-3000" y="-3000" width="7000" height="7000" fill="#0d4157"/>`;
+ const isTT=L.base==='tt';
+ $('#mLand').innerHTML=G.p.map(r=>{const pts=r.map(c=>proj(c[0],c[1]));return `<path d="${isTT?smooth(pts.slice(0,-1)):'M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+'Z'}" fill="#e9dcc0" stroke="#b39a6b" stroke-width="${isTT?2:1}" vector-effect="non-scaling-stroke"/>`}).join('');
+ let ov='';
+ (L.area||[]).forEach(([lo,la,r])=>{const [x,y]=proj(lo,la);const col=k==='tidore'?'#4fd0c9':'#ffd47a';ov+=`<circle cx="${x}" cy="${y}" r="${r*K}" fill="${col}" fill-opacity=".22" stroke="${col}" stroke-opacity=".7" stroke-width="2" vector-effect="non-scaling-stroke"/>`});
+ if(k==='baab'){const [tx,ty]=proj(127.36,.79);(L.area||[]).slice(1).forEach(([lo,la])=>{const [x,y]=proj(lo,la);ov+=`<line x1="${tx}" y1="${ty}" x2="${x}" y2="${y}" stroke="#ffd47a" stroke-opacity=".55" stroke-width="2" vector-effect="non-scaling-stroke"/>`})}
+ if(k==='uli'){const ring=(arr,col)=>{const ps=arr.map(n=>L.mk.find(m=>m[0]===n)).map(m=>proj(m[1],m[2]));return `<path d="M${ps.map(p=>p.join(',')).join('L')}" fill="none" stroke="${col}" stroke-width="3" stroke-opacity=".75" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/>`};
+  ov+=ring(['Ternate ★','Bacan','Obi','Seram','Ambon'],'#f2b134')+ring(['Tidore ★','Makian','Jailolo','Raja Ampat','Papua','Kai'],'#4fd0c9')}
+ (L.routes||[]).forEach(([pts,col])=>{const ps=pts.map(p=>proj(p[0],p[1]));ov+=`<path class="route" d="M${ps.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')}" stroke="${col}" stroke-width="3" vector-effect="non-scaling-stroke"/>`});
+ $('#mOver').innerHTML=ov;
+ $('#mMk').innerHTML=L.mk.map((m,i)=>{const [x,y]=proj(m[1],m[2]);const col=m[4]||'#ffd47a';const left=m[5]==='l'||m[1]>BB[0]+(BB[2]-BB[0])*.8;return `<g class="mk" data-i="${i}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" tabindex="0" role="button" aria-label="${esc(m[0])}"><circle class="pulse" r="12" fill="none" stroke="${col}" stroke-width="2.5"/><circle class="c" r="7.5" fill="${col}" stroke="#06202b" stroke-width="2"/><circle r="22" fill="transparent"/><text x="${left?-12:12}" y="5" font-size="14" text-anchor="${left?'end':'start'}">${esc(m[0])}</text></g>`}).join('');
+ $$('#mMk .mk').forEach(g=>{g.addEventListener('click',e=>{e.stopPropagation();pick(+g.dataset.i)});g.addEventListener('keydown',e=>{if(e.key==='Enter')pick(+g.dataset.i)})});
+ $('#mTtl').textContent=L.name;$('#mLeg').innerHTML=L.leg.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('');
+ $('#mInfo').innerHTML=`<h3>${esc(L.name)}</h3><p style="margin:0">${esc(L.desc)}</p>`;
+ $('#mList').innerHTML=L.mk.map((m,i)=>`<button data-i="${i}">${esc(m[0])}</button>`).join('');
+ $$('#mList button').forEach(b=>b.onclick=()=>pick(+b.dataset.i,true));
+ fit()}
+function pick(i,center){const L=LAYERS[cur],m=L.mk[i];$$('#mMk .mk').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));$$('#mList button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));declutter();
+ $('#mInfo').innerHTML=`<h3>${esc(m[0])}</h3><p style="margin:0">${esc(m[3])}</p><p style="margin-top:12px;font-size:13.5px;color:#b2cdd4">${esc(L.name)}</p>`;
+ if(center){const [x,y]=proj(m[1],m[2]);const w=Math.min(vb.w,home.w*.55),h=w*vb.h/vb.w;animVB({x:x-w/2,y:y-h/2,w,h})}}
+function clampVB(v){const mw=home.w*1.4,mn=home.w/14;if(v.w>mw){const s=mw/v.w;v={x:v.x+(v.w-mw)/2,y:v.y+(v.h-v.h*s)/2,w:mw,h:v.h*s}}if(v.w<mn){const s=mn/v.w;v={x:v.x+(v.w-mn)/2,y:v.y+(v.h-v.h*s)/2,w:mn,h:v.h*s}}
+ v.x=Math.max(-v.w*.6,Math.min(v.x,BB[4]-v.w*.4));v.y=Math.max(-v.h*.6,Math.min(v.y,BB[5]-v.h*.4));return v}
+function animVB(t){t=clampVB(t);const f={...vb},st=performance.now(),d=RM?1:450;const s=n=>{const p=Math.min(1,(n-st)/d),e=1-Math.pow(1-p,3);vb={x:f.x+(t.x-f.x)*e,y:f.y+(t.y-f.y)*e,w:f.w+(t.w-f.w)*e,h:f.h+(t.h-f.h)*e};setVB();if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)}
+function zoomAt(f,cx,cy){const r=mb.getBoundingClientRect();const px=vb.x+(cx-r.left)/r.width*vb.w,py=vb.y+(cy-r.top)/r.height*vb.h;const w=vb.w*f,h=vb.h*f;vb=clampVB({x:px-(px-vb.x)*f,y:py-(py-vb.y)*f,w,h});setVB()}
+$('#zIn').onclick=()=>{const r=mb.getBoundingClientRect();const t={w:vb.w/1.5,h:vb.h/1.5};animVB({x:vb.x+(vb.w-t.w)/2,y:vb.y+(vb.h-t.h)/2,...t})};
+$('#zOut').onclick=()=>{const t={w:vb.w*1.5,h:vb.h*1.5};animVB({x:vb.x-(t.w-vb.w)/2,y:vb.y-(t.h-vb.h)/2,...t})};
+$('#zRe').onclick=()=>animVB({...home});
+mb.addEventListener('wheel',e=>{if(!cur)return;e.preventDefault();zoomAt(e.deltaY>0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+const ptrs=new Map();let pinch0=0;
+mb.addEventListener('pointerdown',e=>{if(e.target.closest('.zm'))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});mb.classList.add('drag');if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y)}});
+mb.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);const r=mb.getBoundingClientRect();
+ if(ptrs.size===1){vb.x-=(e.clientX-p.x)/r.width*vb.w;vb.y-=(e.clientY-p.y)/r.height*vb.h;vb=clampVB(vb);setVB()}
+ ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0){zoomAt(pinch0/d,(a.x+b.x)/2,(a.y+b.y)/2)}pinch0=d}});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=0;if(!ptrs.size)mb.classList.remove('drag')};
+mb.addEventListener('pointerup',up);mb.addEventListener('pointercancel',up);
+new ResizeObserver(()=>{if(cur&&home){const old=home;fit()}}).observe(mb);
+$$('#layers button').forEach(b=>b.onclick=()=>GEO&&drawLayer(b.dataset.l));
+$$('[data-layer]').forEach(a=>a.addEventListener('click',()=>{if(GEO)setTimeout(()=>drawLayer(a.dataset.layer),350)}));
+fetch('peta.json').then(r=>r.json()).then(g=>{GEO=g;drawLayer('rempah');drawArrive(g)}).catch(()=>{$('#mTtl').textContent='Peta gagal dimuat. Muat ulang halaman.'});
+
+/* ---------- Islam: gulungan ---------- */
+const ISL=[['1350–1357','Raja Molomatea','Raja Ternate XII ini bersahabat dengan orang-orang muslim Arab yang datang ke Maluku. Mereka memberinya petunjuk cara membuat kapal.','ship'],
+ ['1465–1486','Kolano Marhum (Gapi Baguna)','Datang seorang alim dari Jawa, Maulana Husain, yang mengajarkan membaca Al-Qur\'an dan menulis huruf Arab yang indah. Marhum, penguasa Ternate XVIII, memeluk Islam, diikuti seluruh kerabat dan pejabat istana.','book'],
+ ['± 1460–1465','Menurut catatan Portugis','Tomé Pires dan Antonio Galvão sama-sama memberi petunjuk bahwa Islam masuk ke Maluku sekitar tahun-tahun ini. Pada masa Pires, Ternate, Tidore, Bacan, Makian, Hitu, dan Banda sudah banyak yang Islam.','scroll'],
+ ['1486–1500','Sultan Zainal Abidin','Belajar Islam kepada Sunan Giri di Jawa dan dikenal sebagai Raja Bulawa (Raja Cengkih). Ia diiringi Perdana Menteri Jamilu dari Hitu, lalu pulang membawa mubalig bernama Tuhubahalul.','mosque'],
+ ['1500–1521','Sultan Bayanullah (Sirullah)','Melanjutkan pemerintahan Islam. Pada masanya, tahun 1512, bangsa Portugis tiba di Ternate.','crown']];
+const ICON={ship:'<path d="M8 40h48l-6 12H14z" fill="#d64933"/><path d="M32 8v32M32 10l16 22H32" fill="#f2b134" stroke="#7b2d26" stroke-width="2"/><path d="M4 56q7-4 14 0t14 0 14 0 14 0" stroke="#16607a" stroke-width="3" fill="none"/>',book:'<path d="M8 14q12-6 24 2v38q-12-8-24-2z" fill="#f2b134"/><path d="M56 14q-12-6-24 2v38q12-8 24-2z" fill="#d64933"/><path d="M14 24h12M14 32h12M38 24h12M38 32h12" stroke="#fff" stroke-width="2"/>',scroll:'<rect x="12" y="10" width="40" height="44" rx="4" fill="#f3e2b8" stroke="#7b2d26" stroke-width="2"/><path d="M20 22h24M20 30h24M20 38h16" stroke="#7b2d26" stroke-width="2.5"/><circle cx="46" cy="46" r="8" fill="#d64933"/>',mosque:'<path d="M14 54V34q18-20 36 0v20z" fill="#1d8a87"/><path d="M32 12v8" stroke="#f2b134" stroke-width="3"/><circle cx="32" cy="10" r="3" fill="#f2b134"/><rect x="27" y="40" width="10" height="14" rx="5" fill="#fff"/><path d="M6 54V26M58 54V26" stroke="#7b2d26" stroke-width="4"/>',crown:'<path d="M10 46 6 18l14 12 12-18 12 18 14-12-4 28z" fill="#f2b134" stroke="#7b2d26" stroke-width="2"/><rect x="10" y="46" width="44" height="8" fill="#d64933"/>'};
+
+const RF=[['Gelar penguasa','Kolano (raja)','Sultan'],['Agama resmi','Belum ditetapkan','Islam diakui sebagai agama resmi'],['Hukum','Adat','Syariat Islam diberlakukan'],['Lembaga kerajaan','Tanpa ulama','Lembaga sesuai hukum Islam yang melibatkan ulama'],['Pendidikan','Belum ada madrasah','Madrasah pertama di Ternate']];
+let rOn=false;const rDraw=()=>{$('#rtab').innerHTML=RF.map(r=>`<div class="rrow"><b>${r[0]}</b><span class="v chg" style="color:${rOn?'var(--ok)':'var(--mut)'}">${rOn?r[2]:r[1]}</span></div>`).join('')};rDraw();
+$('#rsw').onclick=()=>{rOn=!rOn;$('#rsw').setAttribute('aria-checked',rOn);$('#rswl').textContent=rOn?'Sesudah pembaruan Zainal Abidin':'Sebelum Zainal Abidin';rDraw();if(rOn)award('zain')};
+
+/* ---------- Uli Lima / Uli Siwa ---------- */
+const ULI=[['Bacan','lima'],['Obi','lima'],['Seram','lima'],['Ambon','lima'],['Makian','siwa'],['Jailolo','siwa'],['Raja Ampat','siwa'],['Kai','siwa'],['Papua','siwa']].sort(()=>Math.random()-.5);
+let sel=null,placed=0;
+$('#pool').innerHTML=ULI.map(([n,z])=>`<button class="chip" draggable="true" data-z="${z}">${n}</button>`).join('');
+function place(chip,zone){if(!chip)return;if(chip.dataset.z===zone.dataset.z){zone.querySelector('.slots').appendChild(chip);chip.classList.remove('sel');chip.disabled=true;chip.draggable=false;placed++;sel=null;SFX.ok();$('#ulifb').className='fb ok';$('#ulifb').textContent=`Benar! ${chip.textContent} anggota ${zone.dataset.z==='lima'?'Uli Lima':'Uli Siwa'}.`;
+  if(placed===ULI.length){$('#ulifb').textContent='Sempurna! Kedua persekutuan sudah lengkap.';award('uli')}}
+ else{SFX.no();chip.classList.add('wrong');$('#ulifb').className='fb no';$('#ulifb').textContent=`${chip.textContent} bukan anggota ${zone.dataset.z==='lima'?'Uli Lima':'Uli Siwa'}. Coba lagi.`;setTimeout(()=>chip.classList.remove('wrong'),500)}
+ $$('.zone').forEach(z=>z.classList.remove('ready'))}
+$$('#pool .chip').forEach(c=>{c.onclick=()=>{if(c.disabled)return;$$('#pool .chip').forEach(x=>x.classList.remove('sel'));sel=sel===c?null:c;if(sel){c.classList.add('sel');$$('.zone').forEach(z=>z.classList.add('ready'))}else $$('.zone').forEach(z=>z.classList.remove('ready'))};
+ c.addEventListener('dragstart',e=>{sel=c;e.dataTransfer.setData('text/plain',c.textContent)})});
+$$('.zone').forEach(z=>{z.onclick=e=>{if(sel&&!e.target.closest('.chip:not(.leader)'))place(sel,z)};z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('ready')});z.addEventListener('dragleave',()=>z.classList.remove('ready'));z.addEventListener('drop',e=>{e.preventDefault();place(sel,z)})});
+
+/* ---------- Eropa: timbangan ---------- */
+const EV=[['1494','Perjanjian Tordesillas','Portugis dan Spanyol membagi wilayah ekspansi dunia lewat perjanjian ini. Kelak perjanjian ini menjadi alasan Portugis memprotes keberadaan Spanyol di Maluku.',0],
+ ['1512','Portugis tiba di Ternate','Pada masa Sultan Bayanullah, Portugis masuk ke Ternate. Mereka memilih bersekutu dengan Ternate dan mendirikan Benteng São Paulo dengan alasan melindungi Ternate dari serangan Tidore.',-9],
+ ['1521','Spanyol tiba di Tidore','Tanggal 8 November 1521 orang Spanyol pimpinan Carvalhinho dan Gonçalo Gomes tiba dan diterima baik oleh Sultan Mansur dari Tidore. Persaingan kini terjadi juga antara dua bangsa Eropa.',0],
+ ['1524','Konferensi para ahli','Hasil konferensi untuk menentukan garis pembagian di Maluku diprotes Portugis karena dianggap gagal; selisih garisnya sekitar 46 derajat.',4],
+ ['1536–1540','Antonio Galvão','Saat Galvão menjadi gubernur Portugis di Maluku, perlawanan terhadap monopoli Portugis kerap terjadi.',-4],
+ ['1575','Portugis terusir dari Ternate','Sultan Baabullah mengusir Portugis. Mereka lalu diterima di Tidore dan diizinkan membangun benteng (1578). Kekuatan berbalik!',10],
+ ['1663','Spanyol mundur','Spanyol meninggalkan Maluku karena protes Portugis soal Perjanjian Tordesillas. Tidore menjadi kesultanan paling merdeka di Maluku.',0]];
+const seenY=new Set();
+$('#years').innerHTML=EV.map((e,i)=>`<button data-i="${i}">${e[0]}</button>`).join('');
+$$('#years button').forEach(b=>b.onclick=()=>{const e=EV[+b.dataset.i];$$('#years button').forEach(x=>x.classList.toggle('on',x===b));b.classList.add('seen');seenY.add(b.dataset.i);
+ $('#beam').style.transform=`rotate(${e[3]}deg)`;$('#panL').style.transform=`rotate(${-e[3]}deg)`;$('#panR').style.transform=`rotate(${-e[3]}deg)`;
+ $('#panL').style.transformOrigin='100px 128px';$('#panR').style.transformOrigin='500px 128px';
+ $('#ev').innerHTML=`<div class="y">${e[0]}</div><h3>${e[1]}</h3><p style="margin:0">${e[2]}</p>`;if(seenY.size===EV.length)award('eropa')});
+$$('.lift').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+
+/* ---------- Perlawanan: scrolly ---------- */
+$('#isl72').innerHTML='<i></i>'.repeat(72);
+let did72=false;
+function run72(){if(did72)return;did72=true;const dots=$$('#isl72 i');let n=0;const t=setInterval(()=>{dots[n].classList.add('on');n++;$('#c72').textContent=n;if(n>=72){clearInterval(t);award('khairun')}},RM?1:28)}
+const ioS=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const st=e.target;$$('#steps .st').forEach(x=>x.classList.toggle('on',x===st));const p=st.dataset.p;$$('#stk .pic').forEach(x=>x.classList.toggle('on',x.dataset.p===p));$('#stkY').textContent=st.dataset.y;if(st.querySelector('#isl72'))run72()}),{rootMargin:'-40% 0px -45% 0px'});
+$$('#steps .st').forEach(s=>ioS.observe(s));
+
+/* ---------- VOC: domino ---------- */
+const DOM=[['1580–1582','Portugis dan Spanyol bersatu di bawah Raja Felipe II. Spanyol mencoba merebut kembali Maluku dengan menyerang Ternate.'],
+ ['1583','Baabullah wafat dan digantikan Sultan Said (Said Barkat). Perlawanan tidak surut, tetapi kekalahan demi kekalahan dialami Ternate.'],
+ ['1599','Kapal Belanda pimpinan Jacob van Neck, Wijbrand van Warwijck, dan Jacob van Heemskerck tiba di Hitu lalu Ternate. Sultan Said menerima mereka untuk berdagang sekaligus meminta bantuan memperluas kekuasaan politiknya.'],
+ ['1603','Terdesak Spanyol, Ternate meminta bantuan Belanda.'],
+ ['23 Feb 1605','VOC merebut benteng Portugis di Ambon.'],
+ ['1606','Spanyol merebut Benteng Gamalama (Gamulamu). Sultan Said Barkat ditangkap, dipaksa menyerahkan semua benteng, lalu diasingkan ke Manila bersama para kaicil (pangeran).'],
+ ['26 Jun 1607','Sultan Ternate menandatangani kontrak monopoli VOC di Maluku sebagai imbalan bantuan Belanda melawan Spanyol. Tahun yang sama Belanda membangun <b>Benteng Oranje</b>, benteng pertama mereka di Nusantara.'],
+ ['Sesudahnya','Belanda membentuk badan administratif <i>Gouvernement van Amboina</i> yang juga mencakup Banda, Kei, Aru, Tanimbar, dan Teon-Nila-Serua. Portugis menyingkir ke Malaka, Spanyol ke Manila.']];
+$('#chain').innerHTML=DOM.map(d=>`<div class="dom"><div class="tile"></div><div class="y">${d[0]}</div><div class="body">${d[1]}</div></div>`).join('');
+let pushing=false;
+$('#push').onclick=()=>{if(pushing)return;pushing=true;const ds=$$('#chain .dom');ds.forEach(d=>d.classList.remove('done','tip'));$('#cost').style.display='none';
+ ds.forEach((d,i)=>setTimeout(()=>{d.classList.add('tip','done');SFX.knock(i);if(i===ds.length-1){$('#cost').style.display='grid';pushing=false;$('#push').textContent='Ulangi reaksi berantai';award('voc')}},RM?0:i*650))};
+
+/* ---------- Raja Ampat ---------- */
+const rjaS=new Set();$$('#rja button').forEach((b,i)=>b.onclick=()=>{b.classList.add('on');rjaS.add(i);if(rjaS.size===4)award('tidore')});
+
+/* ---------- silsilah ---------- */
+const LT=[['Baab Mashur Malamo','1257','Pendiri Kesultanan Ternate sekaligus raja (kolano) pertamanya.'],['Molomatea','1350–1357','Raja Ternate XII. Bersahabat dengan orang Arab yang memberi petunjuk membuat kapal.'],['Kolano Marhum (Gapi Baguna)','1465–1486','Raja Ternate XVIII. Penguasa Ternate pertama yang memeluk Islam, diikuti kerabat dan pejabat istana.'],['Sultan Zainal Abidin','1486–1500','Mengganti gelar kolano menjadi sultan, menjadikan Islam agama resmi, memberlakukan syariat, dan mendirikan madrasah pertama.'],['Sultan Bayanullah (Sirullah)','1500–1521','Pada masanya Portugis tiba di Ternate (1512).'],['Sultan Khairun (Hairun)','± 1535–1570','Mempersatukan Maluku Utara dan melawan Portugis. Dibunuh dengan tipu daya pada 1570.'],['Sultan Baabullah','1570–1583','Mengusir Portugis, "Penguasa 72 Pulau". Wilayahnya meluas hingga Sulawesi, Bima, dan Mindanao.'],['Sultan Said Barkat','1583–1606','Menerima kapal Belanda (1599). Ditangkap Spanyol dan diasingkan ke Manila (1606).']];
+const LD=[['Hasan Syah','1334','Penguasa Tidore menurut catatan sejarawan Belanda F.S.A. de Clercq.'],['Sultan Ibnu Mansur','± 1443','Sultan Tidore X. Mengangkat putra Sultan Bacan menjadi raja di Raja Ampat sekaligus menantunya.'],['Caliati (Jamaluddin)','1495–1512','Raja Tidore pertama yang memakai gelar sultan.'],['Sultan Mansur (Almansor)','abad XVI','Menerima Spanyol sebagai sekutu pada 1521. Menurut Tomé Pires, ia mertua Sultan Ternate dan sedang berperang dengannya.'],['Sultan Saifuddin','1657–1689','Menolak penguasaan VOC; Tidore tetap merdeka hingga akhir abad XVIII.'],['Sultan Nuku','1738–1805','Tidore mencapai kejayaan. Anti-imperialis seperti Baabullah.']];
+const readR=new Set();const tot=LT.length+LD.length;
+const rung=(a,p)=>a.map((r,i)=>`<button class="rung" data-r="${p}${i}" aria-expanded="false"><span class="nm">${r[0]}</span> <span class="yr">· ${r[1]}</span><span class="ds">${r[2]}</span></button>`).join('');
+$('#ladT').innerHTML=rung(LT,'t');$('#ladD').innerHTML=rung(LD,'d');
+$$('.rung').forEach(b=>b.onclick=()=>{b.classList.toggle('open');b.setAttribute('aria-expanded',b.classList.contains('open'));readR.add(b.dataset.r);if(readR.size===tot)award('silsilah')});
+
+/* ---------- galeri + lightbox ---------- */
+const GAL=[['kedatonT','Kedaton (istana) Kesultanan Ternate di Kota Ternate.'],['masjid','Masjid Sultan Ternate dengan atap bersusun khas Nusantara.'],['oranje','Gerbang Benteng Oranje (1607), benteng pertama Belanda di Nusantara.'],['tolukko','Benteng Tolukko di pesisir timur Ternate.'],['kedatonTd','Kedaton Kesultanan Tidore di Soasio.'],['tidore','Pulau Tidore (kiri, dengan Gunung Kie Matubu) dan Pulau Maitara dilihat dari Benteng Kalamata, Ternate.'],['kapal','Gravir abad XVI–XVII tentang kapal-kapal Ternate dan Banten, termasuk kora-kora.'],['gam1599','Gamalama di Pulau Ternate, gravir Belanda 1599.'],['gam1607','Denah kota Gamalama tahun 1607, saat dikuasai Spanyol.']];
+$('#gal').innerHTML=GAL.map(([f,c])=>`<figure class="photo"><img src="img/${f}.webp" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)} Wikimedia Commons</figcaption></figure>`).join('');
+$$('[data-gx]').forEach(b=>b.onclick=()=>{const g=$('#gal');g.scrollBy({left:+b.dataset.gx*(g.firstElementChild.offsetWidth+14),behavior:'smooth'})});
+const lb=$('#lb');document.addEventListener('click',e=>{const f=e.target.closest('.photo');if(!f)return;const im=f.querySelector('img');lb.querySelector('img').src=im.src;lb.querySelector('img').alt=im.alt;lb.querySelector('p').textContent=f.querySelector('figcaption')?.textContent||'';lb.classList.add('open')});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('open');drawer.classList.remove('open');bub?.remove()}});
+
+/* ---------- tabs ---------- */
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tabp').forEach((p,i)=>p.classList.toggle('on',i===+b.dataset.t))});
+
+/* ---------- kuis ---------- */
+const Q=[['Mengapa Kepulauan Maluku dijuluki "The Spice Islands"?',['Letaknya di antara Sulawesi dan Papua','Penghasil rempah terbesar, terutama cengkih dan pala','Tempat pertama Islam masuk ke Nusantara','Pusat Kerajaan Majapahit di timur'],1,'Bukan terutama karena letaknya, melainkan karena Maluku penghasil rempah terbesar, terutama cengkih dan pala.'],
+ ['Siapa pendiri Kesultanan Ternate pada tahun 1257?',['Sultan Zainal Abidin','Kolano Marhum','Baab Mashur Malamo','Sultan Khairun'],2,'Baab Mashur Malamo mendirikan Ternate pada 1257 dan menjadi kolano pertamanya.'],
+ ['Penguasa Ternate pertama yang memeluk Islam pada pertengahan abad XV adalah…',['Kolano Marhum','Molomatea','Sultan Baabullah','Caliati'],0,'Kolano Marhum (1465–1486), penguasa Ternate XVIII, memeluk Islam diikuti kerabat dan pejabat istana.'],
+ ['Sultan Zainal Abidin dijuluki "Sultan Bualawa" setelah belajar Islam kepada…',['Sunan Kalijaga','Sunan Giri','Sunan Ampel','Maulana Malik Ibrahim'],1,'Zainal Abidin belajar kepada Sunan Giri di Jawa. Bualawa/Bulawa berarti cengkih.'],
+ ['Berikut ini yang BUKAN pembaruan Sultan Zainal Abidin adalah…',['Mengganti gelar kolano menjadi sultan','Memberlakukan syariat Islam','Mendirikan madrasah pertama di Ternate','Menandatangani kontrak monopoli dengan VOC'],3,'Kontrak monopoli VOC ditandatangani tahun 1607, jauh setelah masa Zainal Abidin (1486–1500).'],
+ ['Wilayah berikut yang termasuk persekutuan Uli Siwa adalah…',['Seram','Obi','Kai','Bacan'],2,'Uli Siwa (dipimpin Tidore): Makian, Jailolo, Raja Ampat, Kai, dan Papua. Seram, Obi, dan Bacan anggota Uli Lima.'],
+ ['Bangsa Eropa yang bersekutu dengan Tidore adalah…',['Portugis','Spanyol','Inggris','Belanda'],1,'Portugis memilih Ternate, sedangkan Spanyol memilih Tidore (tiba 8 November 1521).'],
+ ['Dua tindakan Portugis yang membuat Sultan Khairun tidak nyaman adalah…',['Monopoli perdagangan dan mencampuri urusan internal kesultanan','Menyebarkan agama dan membangun madrasah','Membeli cengkih dengan harga tinggi','Menikahi putri sultan dan menarik pajak'],0,'Buku menyebut dua hal: monopoli perdagangan dan campur tangan dalam urusan internal Ternate.'],
+ ['Bagaimana Sultan Khairun terbunuh pada 1570?',['Gugur dalam pertempuran laut','Dibunuh dengan tipu daya berdalih perundingan','Diasingkan ke Manila','Wafat karena sakit'],1,'Portugis yang hampir terdesak mengajak berunding, lalu membunuh Khairun dengan tipu daya.'],
+ ['Sultan Baabullah mendapat julukan…',['Sultan Cengkih','Penguasa 72 Pulau','Raja Rempah','Singa dari Timur'],1,'Wilayahnya yang luas dan perdagangan yang maju membuatnya dijuluki "yang dipertuan di tujuh puluh dua pulau".'],
+ ['Mengapa kemenangan Ternate atas Portugis (1575) dianggap sangat penting?',['Karena Portugis langsung pulang ke Eropa','Karena menjadi kemenangan pertama pribumi Nusantara atas kekuatan Barat','Karena Ternate lalu bersekutu dengan Spanyol','Karena VOC langsung dibubarkan'],1,'Kemenangan itu adalah kemenangan pertama pribumi Nusantara atas kekuatan Barat; Buya Hamka menilai penjajahan Barat tertunda 100 tahun.'],
+ ['Apa yang terjadi pada 26 Juni 1607?',['Spanyol tiba di Tidore','Sultan Ternate menandatangani kontrak monopoli VOC','Baabullah mengusir Portugis','Sultan Nuku naik takhta'],1,'Kontrak monopoli diberikan sebagai imbalan bantuan Belanda melawan Spanyol.'],
+ ['Benteng pertama Belanda di Nusantara, dibangun di Ternate tahun 1607, adalah…',['Benteng Tolukko','Benteng Kalamata','Benteng Oranje','Benteng São Paulo'],2,'Benteng Oranje dibangun Belanda di Ternate pada 1607.'],
+ ['Mengapa kekalahan Portugis justru membuka jalan bagi Belanda?',['Ternate yang terus diserang Spanyol–Portugis meminta bantuan Belanda dan membayarnya dengan monopoli','Portugis menjual Ternate kepada Belanda','Belanda membantu Portugis kembali ke Ternate','Tidore mengundang Belanda untuk menyerang Ternate'],0,'Kekalahan demi kekalahan dari Spanyol (yang bersatu dengan Portugis) membuat Ternate meminta bantuan Belanda (1603), lalu membayarnya dengan kontrak monopoli (1607).'],
+ ['Sultan Tidore yang membawa kesultanannya ke puncak kejayaan dan dikenal anti-imperialis adalah…',['Sultan Saifuddin','Sultan Nuku','Sultan Mansur','Caliati'],1,'Tidore mencapai kejayaan pada masa Sultan Nuku (1738–1805).']];
+let qi=0,qs=0,order=[],answered=false,streak=0,qT=null,qLeft=30;
+function qStart(){order=Q.map((_,i)=>i).sort(()=>Math.random()-.5);qi=0;qs=0;streak=0;qShow()}
+function qShow(){const q=Q[order[qi]];answered=false;
+ $('#quiz').innerHTML=`<span class="kick">Uji pemahaman</span><div class="qhead"><h2 style="margin:0">Kuis ekspedisi</h2><div class="qmeta">${streak>1?`<span class="streak">${streak}× beruntun</span>`:''}<b style="font-variant-numeric:tabular-nums">Soal ${qi+1}/${Q.length} · Skor ${qs}</b><div class="ring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#ffffff22" stroke-width="5"/><circle id="qRing" cx="24" cy="24" r="20" fill="none" stroke="#f2b134" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="0"/></svg><b id="qSec">30</b></div></div></div><div class="qbar"><i style="width:${qi/Q.length*100}%"></i></div>
+ <div class="qtext">${q[0]}</div><div class="qopts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}"><i>${'ABCD'[i]}</i><span>${o}</span></button>`).join('')}</div><div class="expl" id="expl"></div><div style="margin-top:14px;text-align:right"><button class="btn pri" id="qNext" style="display:none">${qi===Q.length-1?'Lihat hasil':'Soal berikutnya'}</button></div>`;
+ const answer=(i,b)=>{if(answered)return;answered=true;clearInterval(qT);const ok=i===q[2];if(ok){qs++;streak++;SFX.ok();if(!RM)burst(5)}else{streak=0;SFX.no()}if(b)b.classList.add(ok?'ok':'no');$$('#quiz .opt')[q[2]].classList.add('ok');
+  const ex=$('#expl');ex.innerHTML=`<b style="color:${ok?'var(--ok)':'var(--no)'}">${ok?(streak>2?`Tepat! ${streak}× beruntun!`:'Tepat!'):(i<0?'Waktu habis.':'Belum tepat.')}</b> ${q[3]}`;ex.classList.add('on');$('#qNext').style.display='inline-flex';$('.qmeta b').textContent=`Soal ${qi+1}/${Q.length} · Skor ${qs}`};
+ $$('#quiz .opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i,b));
+ qLeft=30;clearInterval(qT);qT=setInterval(()=>{if(!document.getElementById('qRing'))return clearInterval(qT);const io=$('#quiz').getBoundingClientRect();if(io.bottom<0||io.top>innerHeight)return;qLeft--;$('#qSec').textContent=qLeft;$('#qRing').style.strokeDashoffset=125.7*(1-qLeft/30);if(qLeft<=5)SFX.tick();if(qLeft<=0)answer(-1,null)},1000);
+ $('#qNext').onclick=()=>{qi++;qi<Q.length?qShow():qEnd()}}
+function qEnd(){clearInterval(qT);const n=Math.round(qs/Q.length*100);if(n>=70)SFX.win();const st=n>=90?3:n>=70?2:n>=40?1:0;if(n>=70)award('kuis');
+ $('#quiz').innerHTML=`<div class="result"><span class="kick">Hasil kuis</span><div class="big">${n}</div><div class="stars">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" fill="${i<st?'#f2b134':'#ffffff30'}"><use href="#ic-star"/></svg>`).join('')}</div><p style="margin:0 auto 18px">${qs} dari ${Q.length} jawaban benar. ${n>=90?'Luar biasa, kamu ahli sejarah Kepulauan Rempah!':n>=70?'Bagus! Sedikit lagi menuju sempurna.':'Ayo baca ulang bab-babnya, lalu coba lagi.'}</p><button class="btn pri" id="qAgain">Ulangi kuis (soal diacak)</button></div>`;
+ $('#qAgain').onclick=qStart;if(n>=70&&!RM)burst(30)}
+qStart();
+
+/* ---------- glosarium ---------- */
+const GL=[['Kolano','Gelar raja di Maluku sebelum diganti menjadi sultan oleh Zainal Abidin.'],['Sultan','Gelar penguasa kerajaan Islam; di Ternate mulai dipakai Zainal Abidin.'],['Kie Raha','"Empat gunung": sebutan bagi Ternate, Tidore, Bacan, dan Jailolo.'],['Uli Lima','Persekutuan lima wilayah (Bacan, Obi, Seram, Ambon, Ternate) dipimpin Ternate.'],['Uli Siwa','Persekutuan dipimpin Tidore: Makian, Jailolo, Raja Ampat, Kai, Papua.'],['Kedaton','Istana kesultanan di Maluku.'],['Kaicil','Gelar putra sultan atau pangeran di Ternate.'],['Kora-kora','Perahu dayung panjang bercadik khas Maluku.'],['Monopoli','Penguasaan perdagangan oleh satu pihak saja sehingga pihak lain tidak bebas berdagang.'],['Mubalig','Penyebar atau pendakwah agama Islam.'],['Syariat','Hukum Islam yang mengatur kehidupan umat.'],['Madrasah','Lembaga pendidikan Islam. Yang pertama di Ternate didirikan Zainal Abidin.'],['Hikayat','Karya sastra lama berisi kisah raja dan sejarah suatu daerah.'],['Perjanjian Tordesillas','Perjanjian Portugis–Spanyol tahun 1494 tentang pembagian wilayah ekspansi.'],['VOC','Kongsi dagang Belanda di Hindia Timur yang menerapkan monopoli rempah.'],['Gouvernement van Amboina','Badan administratif Belanda di Maluku yang mencakup Banda, Kei, Aru, Tanimbar, dan lainnya.'],['Anti-imperialis','Menentang penguasaan suatu bangsa oleh bangsa asing.'],['The Spice Islands','Julukan Kepulauan Maluku sebagai Kepulauan Rempah-rempah.']];
+const gDraw=f=>{const q=f.toLowerCase();const r=GL.filter(g=>(g[0]+' '+g[1]).toLowerCase().includes(q));$('#gloss').innerHTML=r.length?r.map(g=>`<div><b>${g[0]}</b>${g[1]}</div>`).join(''):'<div>Istilah tidak ditemukan.</div>'};
+gDraw('');$('#gq').oninput=e=>gDraw(e.target.value);
+
+/* ================= DEK PELAYARAN ================= */
+const CH=[['beranda','Beranda'],['lokasi','Lokasi'],['sumber','Sumber'],['peta','Peta'],['islam','Islam'],['persekutuan','Uli Lima–Siwa'],['eropa','Eropa'],['perlawanan','Perlawanan'],['voc','VOC'],['tidore','Tidore'],['silsilah','Silsilah'],['warisan','Warisan'],['wawasan','Wawasan'],['kuis','Kuis'],['glosarium','Glosarium']];
+const dock=document.createElement('nav');dock.className='dock';dock.setAttribute('aria-label','Peta pelayaran bab');
+dock.innerHTML='<div class="sea"></div>'+CH.map(([id,n],i)=>`<button class="nd" data-go="${id}" style="left:calc(22px + (100% - 44px) * ${i/(CH.length-1)})" aria-label="${n}"><i></i><span>${n}</span></button>`).join('')+'<div class="boat" id="dBoat"><svg viewBox="0 0 56 44"><path d="M4 30 Q28 40 52 30 L46 38 Q28 44 10 38Z" fill="#5a2a18"/><path d="M28 4 V30" stroke="#3a1a0d" stroke-width="2.5"/><path d="M29 5 L48 26 H29Z" fill="#ffd47a"/><path d="M27 10 L12 26 H27Z" fill="#f3ead8"/><path d="M28 4 l9 3 -9 3z" fill="#d64933"/></svg></div>';
+document.body.appendChild(dock);
+$$('.dock .nd').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:RM?'auto':'smooth'}));
+const chEls=CH.map(c=>document.getElementById(c[0]));const visited=new Set();let lastBoat=0;
+function dockUpdate(){const y=scrollY+innerHeight*.45;let i=0;for(let k=0;k<chEls.length;k++){if(chEls[k].offsetTop<=y)i=k}
+ const el=chEls[i],nx=chEls[i+1];const f=nx?Math.min(1,Math.max(0,(y-el.offsetTop)/(nx.offsetTop-el.offsetTop))):0;const pos=Math.min(1,(i+f)/(CH.length-1));
+ const b=$('#dBoat');b.style.left=`calc(22px + (100% - 44px) * ${pos})`;b.classList.toggle('flip',pos<lastBoat-.001);lastBoat=pos;
+ visited.add(i);$$('.dock .nd').forEach((n,k)=>n.classList.toggle('v',visited.has(k)))}
+addEventListener('scroll',()=>requestAnimationFrame(dockUpdate),{passive:true});dockUpdate();
+
+/* ================= PEMANDU JOU ================= */
+const JOU={beranda:'Halo! Aku <b>Jou</b>, pemandu ekspedisimu. Ketuk titik-titik bercahaya di gambar, lalu ayo berlayar!',lokasi:'Ketuk para pendatang dan lihat kapal mereka berlayar ke Maluku. Jangan lupa buka keempat gunung Kie Raha!',sumber:'Halo, detektif! Balik semua berkas, lalu pecahkan kalkulator di bawahnya.',peta:'Seret dan perbesar petanya. Ada <b>5 lapisan</b> yang menunggu dijelajahi.',islam:'Geser mesin waktu dari 1350 sampai 1521, atau tekan <b>Putar otomatis</b>.',persekutuan:'Ketuk satu wilayah, lalu ketuk persekutuannya. Bisa susun semuanya tanpa salah?',eropa:'Ketuk tiap tahun dan perhatikan timbangannya miring ke mana!',perlawanan:'Gulir pelan-pelan mengikuti kisah Khairun dan Baabullah. Di bawah, bantu Baabullah <b>mengusir Portugis</b>!',voc:'Dorong dominonya. Satu peristiwa menjatuhkan peristiwa berikutnya.',tidore:'Tidore tak mau tunduk pada VOC! Ketuk empat kerajaan Raja Ampat.',silsilah:'Ketuk nama para sultan, lalu uji ingatanmu di permainan pasangan tokoh.',warisan:'Geser galerinya. Foto di tengah tampil paling besar.',wawasan:'Ayo mampir ke Kalimantan, Papua, dan Nusa Tenggara lewat tab di bawah.',kuis:'Waktunya kuis! Tiap soal punya waktu 30 detik. Kejar jawaban beruntun!',glosarium:'Lupa arti sebuah istilah? Cari di kotak pencarian.'};
+const FACTS=['Ternate sudah dikunjungi pedagang Arab sejak kesultanan ini berdiri tahun 1257.','"Kie Raha" artinya empat gunung: Ternate, Tidore, Bacan, dan Jailolo.','Zainal Abidin dijuluki Sultan Bualawa, artinya Sultan Cengkih.','Benteng Oranje (1607) adalah benteng pertama Belanda di Nusantara.','Buya Hamka berpendapat kemenangan Ternate tahun 1575 menunda penjajahan Barat selama 100 tahun.','Raja Ternate dan raja Tidore sebenarnya masih bersaudara, walau sering bersaing.','Francis Drake, pelaut Inggris yang berlayar keliling dunia, singgah di Ternate tahun 1579.','Sultan Said Barkat pernah diasingkan Spanyol ke Manila pada 1606.'];
+const jou=document.createElement('div');jou.className='jou';
+jou.innerHTML='<button class="av" aria-label="Jou, pemandu: ketuk untuk fakta menarik"><svg viewBox="0 0 80 80"><rect width="80" height="80" fill="#16607a"/><path d="M8 80 Q40 52 72 80Z" fill="#f3ead8"/><path d="M30 62 L40 72 L50 62" fill="#d64933"/><circle cx="40" cy="40" r="20" fill="#c98f5a"/><path d="M19 34 Q40 12 61 34 L60 30 Q40 6 20 30Z" fill="#f2b134"/><path d="M18 33 Q40 22 62 33 L62 37 Q40 27 18 37Z" fill="#d64933"/><path d="M58 32 l10 -8 -2 12z" fill="#f2b134"/><circle cx="33" cy="42" r="2.6" fill="#241703"/><circle cx="47" cy="42" r="2.6" fill="#241703"/><path d="M33 50 Q40 56 47 50" stroke="#241703" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></button><div class="say hide" role="status" aria-live="polite"><button class="x" aria-label="Tutup">×</button><span id="jouT"></span></div>';
+document.body.appendChild(jou);
+let jouTimer,typeTimer,jouMuted=false,lastSec='';
+function jouSay(html){const say=jou.querySelector('.say'),t=$('#jouT');say.classList.remove('hide');clearTimeout(jouTimer);clearInterval(typeTimer);
+ if(RM){t.innerHTML=html}else{const tmp=document.createElement('div');tmp.innerHTML=html;const plain=tmp.textContent;let n=0;t.textContent='';typeTimer=setInterval(()=>{n+=2;t.textContent=plain.slice(0,n);if(n>=plain.length){clearInterval(typeTimer);t.innerHTML=html}},22)}
+ jouShown=performance.now();jouTimer=setTimeout(()=>say.classList.add('hide'),innerWidth<700?4500:6500)}
+let jouShown=0;addEventListener('scroll',()=>{const say=jou.querySelector('.say');if(!say.classList.contains('hide')&&performance.now()-jouShown>1800)say.classList.add('hide')},{passive:true});
+jou.querySelector('.x').onclick=()=>{jou.querySelector('.say').classList.add('hide');jouMuted=true};
+jou.querySelector('.av').onclick=()=>{jouMuted=false;jouSay('<b>Tahukah kamu?</b> '+FACTS[Math.floor(Math.random()*FACTS.length)])};
+const ioJ=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!jouMuted&&JOU[e.target.id]&&e.target.id!==lastSec){lastSec=e.target.id;jouSay(JOU[e.target.id])}}),{rootMargin:'-40% 0px -55% 0px'});
+chEls.forEach(el=>ioJ.observe(el));setTimeout(()=>{if(!lastSec){lastSec='beranda';jouSay(JOU.beranda)}},1600);
+
+/* ================= HIASAN PARALAKS ================= */
+const DECO={lokasi:'<path d="M90 70h20l10 120c0 15-40 15-40 0z"/><circle cx="100" cy="45" r="35"/><path d="M70 30l30-30 30 30" fill="none" stroke-width="10"/>',sumber:'<rect x="30" y="20" width="140" height="170" rx="12"/><path d="M55 60h90M55 90h90M55 120h60" stroke-width="10" fill="none"/>',islam:'<path d="M30 190V110q70-90 140 0v80z"/><path d="M100 10v30" stroke-width="10"/><circle cx="100" cy="10" r="10"/>',persekutuan:'<path d="M10 120q90 40 180 0l-15 25q-75 30-150 0z"/><path d="M100 115V20l60 70H100z"/>',eropa:'<path d="M30 140h140l-20 40H50z"/><path d="M100 140V10M60 140V40M140 140V40"/><path d="M70 30q30 10 60 0v60q-30 10-60 0z"/>',perlawanan:'<path d="M100 10l70 30v60c0 50-35 80-70 95-35-15-70-45-70-95V40z"/>',voc:'<path d="M20 190V90h30V60h30v30h40V60h30v30h30v100z"/>',tidore:'<path d="M0 190L90 40q10-12 20 0l90 150z"/>',silsilah:'<path d="M20 150L10 40l50 40 40-60 40 60 50-40-10 110z"/><rect x="20" y="155" width="160" height="25"/>',warisan:'<rect x="20" y="40" width="160" height="120" rx="10"/><circle cx="70" cy="85" r="18"/><path d="M30 150l50-45 30 25 30-30 40 50z"/>',wawasan:'<circle cx="100" cy="100" r="85" fill="none" stroke-width="10"/><path d="M100 30l20 70-20 70-20-70z"/>',kuis:'<path d="M100 10l26 55 60 8-44 42 11 60-53-29-53 29 11-60-44-42 60-8z"/>'};
+const decos=[];Object.entries(DECO).forEach(([id,d])=>{const sec=document.getElementById(id);if(!sec)return;const w=document.createElement('div');w.className='decow';w.innerHTML=`<svg viewBox="-10 -10 220 220" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${d}</svg>`;sec.prepend(w);decos.push([sec,w.firstChild])});
+function decoUpdate(){if(RM)return;decos.forEach(([sec,svgEl])=>{const r=sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=(innerHeight-r.top)/(innerHeight+r.height);svgEl.style.transform=`translateY(${(p-.5)*-180}px) rotate(${(p-.5)*30}deg)`})}
+addEventListener('scroll',()=>requestAnimationFrame(decoUpdate),{passive:true});decoUpdate();
+
+/* ================= KEMIRINGAN 3D ================= */
+if(!RM&&matchMedia('(pointer:fine)').matches){
+ const tilts=$$('.card:not(.ev):not(#arrInfo),.mt,.photo,.fact,.step,.zone,.lift');tilts.forEach(el=>el.classList.add('tilt'));
+ document.addEventListener('pointermove',e=>{const el=e.target.closest('.tilt');$$('.tilt.tl').forEach(x=>{if(x!==el){x.classList.remove('tl');x.style.transform=''}});if(!el)return;const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.classList.add('tl');el.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-3px)`},{passive:true});
+}
+
+/* ================= HERO: paralaks gulir + jejak cengkih ================= */
+{const hero=$('.hero'),txt=$('.hero .txt'),ls=$$('#scene > g.hl');let mx=0;
+ const upd=()=>{const sy=Math.min(scrollY,innerHeight);if(innerWidth>760){txt.style.transform=`translateY(${sy*-.35}px)`;txt.style.opacity=String(Math.max(0,1-sy/(innerHeight*.6)))}
+  ls.forEach((l,i)=>l.style.transform=`translate(${mx*(i?-16:12)}px,${sy*(i?.12:.2)}px)`)};
+ if(!RM){addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  if(matchMedia('(pointer:fine)').matches){let last=0;hero.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;upd();const now=performance.now();if(now-last<45)return;last=now;const c=document.createElement('div');c.className='trailc';c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';c.style.setProperty('--dx',(Math.random()*40-20)+'px');c.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24"><path d="M11 9h2l1 12c0 1.5-4 1.5-4 0z" fill="#ffd47a"/><circle cx="12" cy="6.5" r="4" fill="#ffb347"/></svg>';document.body.appendChild(c);setTimeout(()=>c.remove(),950)})}}
+ $('.hero .btn.pri').addEventListener('click',()=>SFX.gong());}
+
+/* ================= SIAPA BERLAYAR ================= */
+const ARR=[['nus','Pedagang Nusantara','abad XIV','#ffd47a',[[112.65,-7.16],[116,-6.4],[119.4,-5.7],[124,-4.7],[128.18,-3.69],[127.9,-2],[127.36,.79]],'Pada masa Majapahit, kapal dari pelabuhan <b>Tuban dan Gresik</b> sudah sering berlayar ke Hitu, Ternate, Tidore, dan Ambon. Tomé Pires mencatat kapal milik Pate Yusuf dari Gresik berdagang ke Ternate.'],
+ ['arab','Pedagang Arab','sejak 1257','#9af0c4',[[94.5,5.6],[101.5,2.4],[106,-3.5],[110.5,-5.8],[119,-5.6],[124,-4.4],[127.7,-1.5],[127.36,.79]],'Banyak pedagang Arab berada di Ternate sejak kesultanan ini berdiri (1257). Raja Molomatea (1350–1357) bersahabat dengan mereka dan belajar membuat kapal.'],
+ ['por','Portugis','1512','#ff8a73',[[94.5,6.5],[102.25,2.2],[106,-3.5],[110.5,-5.8],[118,-6.6],[124,-5],[128.18,-3.69],[127.9,-2],[127.36,.79]],'Masuk melalui Malaka dan tiba di Ternate tahun 1512, pada masa Sultan Bayanullah. Portugis memilih bersekutu dengan Ternate.'],
+ ['spa','Spanyol','8 Nov 1521','#c9b6ff',[[141.5,12],[134,7],[129,3],[127.43,.67]],'Datang dari arah Samudra Pasifik dan tiba di Tidore pada 8 November 1521, dipimpin Carvalhinho dan Gonçalo Gomes. Sultan Mansur menerima mereka sebagai sekutu.'],
+ ['ing','Inggris','1579','#8fd3ff',[[141.5,3],[134,2],[127.6,.85]],'Francis Drake, yang sedang berlayar keliling dunia, tiba di Ternate tahun 1579 dan diterima Sultan Baabullah.'],
+ ['bel','Belanda','1599','#ffb347',[[94.5,-6.5],[105.8,-6.2],[110.5,-5.8],[118,-6.6],[124,-5],[128.1,-3.6],[127.9,-2],[127.36,.79]],'Kapal Jacob van Neck, Wijbrand van Warwijck, dan Jacob van Heemskerck tiba di Hitu, lalu Ternate (1599). Sultan Said menyambut mereka. Kelak VOC menguasai perdagangan rempah.']];
+const aSeen=new Set();const AB=[94,-12,142,20],AK=1000/48;const ap=(lo,la)=>[(lo-AB[0])*AK,(AB[3]-la)*AK];
+$('#arrBtns').innerHTML=ARR.map((a,i)=>`<button data-i="${i}">${a[1]}<small>${a[2]}</small></button>`).join('');
+function drawArrive(G){$('#arrLand').innerHTML=G.nus.p.map(r=>`<path d="M${r.map(c=>ap(c[0],c[1]).map(v=>v.toFixed(1)).join(',')).join('L')}Z" fill="#e9dcc0" stroke="#b39a6b" stroke-width="1"/>`).join('');
+ const [mx,my]=ap(127.4,.73);$('#arrPin').innerHTML=`<circle cx="${mx}" cy="${my}" r="34" fill="#ffd47a" fill-opacity=".18" stroke="#ffd47a" stroke-width="2" stroke-dasharray="5 5"><animateTransform attributeName="transform" type="rotate" from="0 ${mx} ${my}" to="360 ${mx} ${my}" dur="18s" repeatCount="indefinite"/></circle><text x="${mx}" y="${my+56}" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="16" fill="#fff" stroke="#06202b" stroke-width="4" paint-order="stroke">Maluku</text>`}
+let shipRAF;
+$$('#arrBtns button').forEach(b=>b.onclick=()=>{const a=ARR[+b.dataset.i];$$('#arrBtns button').forEach(x=>x.classList.toggle('on',x===b));b.classList.add('seen');aSeen.add(b.dataset.i);
+ const pts=a[4].map(p=>ap(p[0],p[1]));const d='M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join('L');
+ $('#arrTrail').innerHTML=`<path id="arrPath" d="${d}" stroke="${a[3]}" class="trail"/>`;const path=$('#arrPath');const L=path.getTotalLength();path.style.setProperty('--len',L);
+ $('#arrShip').innerHTML=`<g id="aShip"><circle r="16" fill="${a[3]}" fill-opacity=".3"/><path d="M-14 4 Q0 12 14 4 L10 10 Q0 14 -10 10Z" fill="#3a2414"/><path d="M0 -14 V5" stroke="#3a2414" stroke-width="2"/><path d="M1 -13 L12 2 H1Z" fill="${a[3]}"/><path d="M-1 -9 L-9 2 H-1Z" fill="#f3ead8"/></g>`;
+ cancelAnimationFrame(shipRAF);const st=performance.now(),dur=RM?1:2400;const step=n=>{const p=Math.min(1,(n-st)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;const q=path.getPointAtLength(L*e);$('#aShip').setAttribute('transform',`translate(${q.x} ${q.y})`);if(p<1)shipRAF=requestAnimationFrame(step);else SFX.ok()};shipRAF=requestAnimationFrame(step);SFX.whoosh();
+ $('#arrInfo').innerHTML=`<h3 style="margin:0 0 .2em;color:var(--mace2)">${a[1]} · ${a[2]}</h3><p style="margin:0" class="fadeup">${a[5]}</p>`;if(aSeen.size===ARR.length)award('datang')});
+
+/* ================= MESIN WAKTU ================= */
+const SCN=[
+ {bg:'linear-gradient(#2d6a7c,#e99a6a 70%,#15607a 70%)',svg:'<circle cx="300" cy="120" r="34" fill="#fff1c9"/><path d="M180 210 L270 110 Q280 100 290 110 L400 210Z" fill="#2f5b4c"/><rect y="205" width="400" height="95" fill="#15607a"/><g class="bob"><path d="M60 228 Q120 250 180 228 L168 244 Q120 258 72 244Z" fill="#5a2a18"/><path d="M120 228 V120" stroke="#3a1a0d" stroke-width="4"/><path d="M122 122 Q190 170 122 222 Z" fill="#f3ead8"/><path d="M118 130 L70 222 H118Z" fill="#e6d3b0"/></g><path d="M0 262 q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" stroke="#bfe9f0" stroke-width="3" fill="none" opacity=".5"/><text x="200" y="290" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="14" fill="#fff">Kapal dagang Arab tiba di Ternate</text>'},
+ {bg:'linear-gradient(#5b231c,#7b2d26)',svg:'<path d="M120 40 Q200 -10 280 40 V300 H120Z" fill="#8c3a2e"/><path d="M150 60 Q200 25 250 60 V140 H150Z" fill="#ffd47a" opacity=".85"/><path d="M200 34 V140 M150 100 H250" stroke="#8c3a2e" stroke-width="4"/><g fill="#2a1408"><circle cx="130" cy="185" r="18"/><path d="M100 290 Q105 205 130 205 Q155 205 165 290Z"/><circle cx="275" cy="195" r="16"/><path d="M248 290 Q252 215 275 215 Q298 215 302 290Z"/></g><path d="M126 168 Q130 158 140 166" stroke="#f3ead8" stroke-width="6" fill="none"/><path d="M180 250 L200 230 L220 250Z" fill="#c98f5a"/><path d="M178 232 Q200 222 200 232 Q200 222 222 232 L222 238 Q200 228 200 238 Q200 228 178 238Z" fill="#fffaf0"/><text x="200" y="290" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="14" fill="#fff">Maulana Husain mengajarkan Al-Qur’an</text>'},
+ {bg:'linear-gradient(#e9c98e,#c99a4b)',svg:'<g transform="rotate(-4 200 150)"><rect x="70" y="40" width="260" height="200" rx="8" fill="#f8e6c0" stroke="#a8700a" stroke-width="3"/><path d="M100 80h200M100 110h200M100 140h160M100 170h190" stroke="#7b2d26" stroke-width="5" stroke-linecap="round" opacity=".6"/><circle cx="290" cy="205" r="26" fill="#d64933"/><text x="290" y="211" text-anchor="middle" font-family="Lalezar" font-size="16" fill="#fff">± 1460</text></g><path d="M330 30 L250 170" stroke="#3a2504" stroke-width="5" stroke-linecap="round"/><path d="M330 30 q20 10 0 40 q-12-20 0-40z" fill="#fff"/><text x="200" y="285" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="14" fill="#3a2504">Catatan Tomé Pires dan Antonio Galvão</text>'},
+ {bg:'linear-gradient(#16607a,#0e3446)',svg:'<path d="M20 230 Q90 200 170 226 Q190 260 120 262 Q40 266 20 230Z" fill="#e9dcc0"/><text x="95" y="250" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="14" fill="#3a2504">Giri, Jawa</text><path d="M300 70 Q330 40 360 70 Q350 100 320 100 Q295 95 300 70Z" fill="#e9dcc0"/><text x="330" y="88" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="13" fill="#3a2504">Ternate</text><path id="tmRoute" d="M320 105 C300 190 200 160 150 222" stroke="#ffd47a" stroke-width="3" stroke-dasharray="8 7" fill="none"/><g><path d="M-12 3 Q0 10 12 3 L8 8 Q0 12 -8 8Z" fill="#5a2a18"/><path d="M0 -12 V4" stroke="#3a1a0d" stroke-width="2"/><path d="M1 -11 L10 2 H1Z" fill="#ffd47a"/><animateMotion dur="5s" repeatCount="indefinite" path="M320 105 C300 190 200 160 150 222"/></g><text x="200" y="290" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="14" fill="#ffd47a">Zainal Abidin berlayar untuk belajar kepada Sunan Giri</text>'},
+ {bg:'linear-gradient(#0b2a3a,#2d6a7c 60%,#15607a 60%)',svg:'<g transform="translate(110 150)"><path d="M-60 40 L-70 -30 L-35 0 L0 -50 L35 0 L70 -30 L60 40Z" fill="#f2b134" stroke="#7b2d26" stroke-width="4"/><rect x="-60" y="40" width="120" height="20" fill="#d64933"/><circle cx="0" cy="-50" r="8" fill="#d64933"/></g><g class="sail-in" style="animation-duration:20s"><g transform="translate(300 200) scale(.5)"><path d="M-90 0 L90 0 L70 34 L-70 34Z" fill="#3a2414"/><path d="M0 0 V-150" stroke="#2a1608" stroke-width="5"/><path d="M-36 -140 Q0 -128 36 -140 L40 -70 Q0 -60 -40 -70Z" fill="#f4ecdc"/><path d="M-14 -106 h28 v8 h-28z M-4 -120 h8 v28 h-8z" fill="#c0392b"/></g></g><text x="200" y="285" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="14" fill="#fff">1512: kapal Portugis tiba di Ternate</text>'}];
+const tmR=$('#tmR');let tmCur=-1,tmPlay=null;
+$('#tmTicks').innerHTML=ISL.map((s,i)=>`<button data-i="${i}">${s[0].replace('± ','')}</button>`).join('');
+function tmGo(i){i=+i;if(i===tmCur)return;tmCur=i;tmR.value=i;const s=ISL[i],c=SCN[i];$('#tmStage').style.background=c.bg;$('#tmArt').innerHTML=`<g class="sc">${c.svg}</g>`;$('#tmYr').textContent=s[0];
+ $('#tmWho').textContent=s[1];$('#tmWho').className='tm-who fadeup';$('#tmP').textContent=s[2];$('#tmP').className='fadeup';$$('#tmTicks button').forEach((b,k)=>b.classList.toggle('on',k===i));SFX.whoosh()}
+tmR.oninput=()=>tmGo(tmR.value);$$('#tmTicks button').forEach(b=>b.onclick=()=>tmGo(b.dataset.i));
+$('#tmPlay').onclick=()=>{if(tmPlay){clearInterval(tmPlay);tmPlay=null;$('#tmPlay').textContent='Putar otomatis';return}$('#tmPlay').textContent='Jeda';let i=tmCur>=4?-1:tmCur;tmPlay=setInterval(()=>{i++;if(i>4){clearInterval(tmPlay);tmPlay=null;$('#tmPlay').textContent='Putar otomatis';return}tmGo(i)},3200);tmGo(i<0?(i=0):i)};
+tmCur=-1;{const s=ISL[0],c=SCN[0];tmCur=0;$('#tmStage').style.background=c.bg;$('#tmArt').innerHTML=`<g class="sc">${c.svg}</g>`;$('#tmYr').textContent=s[0];$('#tmWho').textContent=s[1];$('#tmP').textContent=s[2];$$('#tmTicks button')[0].classList.add('on')}
+
+/* ================= PERMAINAN USIR PORTUGIS ================= */
+{const shipsG=$('#arShips'),fx=$('#arFx'),arena=$('#arena');let ships=[],hit=0,life=3,running=false,raf=0,lastSpawn=0,t0=0;
+ const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" fill="#ff8a73"/></svg>';
+ const lifeDraw=()=>$('#gLife').innerHTML=heart.repeat(life)+'<span style="opacity:.35;display:inline-flex">'+heart.repeat(3-life)+'</span>';lifeDraw();
+ $('#arWaves').innerHTML=Array.from({length:7},(_,i)=>`<path class="wave${i%2?' b':''}" d="M-240 ${40+i*62} q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#bfe9f0" stroke-opacity=".25" stroke-width="3" fill="none"/>`).join('');
+ function vbox(){const r=arena.getBoundingClientRect();const s=Math.max(r.width/800,r.height/450);return {w:r.width/s,h:r.height/s}}
+ function spawn(){const v=vbox();const a=Math.random()*Math.PI*2;const ca=Math.abs(Math.cos(a))||1e-3,sa=Math.abs(Math.sin(a))||1e-3;const R=Math.min(v.w/2/ca,v.h/2/sa)+28;const x=400+Math.cos(a)*R,y=225+Math.sin(a)*R;const sp=(48+hit*3.4)*(.85+Math.random()*.3);
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pship');const flip=Math.cos(a)<0?1:-1;
+  g.innerHTML=`<g transform="scale(${flip} 1)"><circle r="34" fill="transparent"/><path d="M-26 6 L26 6 L20 16 L-20 16Z" fill="#3a2414"/><path d="M0 6 V-34" stroke="#2a1608" stroke-width="3"/><path d="M-12 -30 Q0 -26 12 -30 L14 -6 Q0 -2 -14 -6Z" fill="#f4ecdc"/><path d="M-2 -24 h4 v14 h-4z M-6 -19 h12 v4 h-12z" fill="#c0392b"/></g>`;
+  shipsG.appendChild(g);const sh={g,x,y,sp,dead:false};ships.push(sh);
+  const kill=e=>{e.preventDefault();e.stopPropagation();if(sh.dead||!running)return;sh.dead=true;g.classList.add('sunk');SFX.splash();hit++;$('#gHit').textContent=hit;
+   const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',sh.x);c.setAttribute('cy',sh.y);c.setAttribute('r',18);c.setAttribute('fill','none');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','4');c.setAttribute('class','splash');fx.appendChild(c);setTimeout(()=>c.remove(),600);setTimeout(()=>g.remove(),700);
+   if(hit>=15)end(true)};
+  g.addEventListener('pointerdown',kill)}
+ function loop(n){if(!running)return;const dt=Math.min(.05,(n-(loop.l||n))/1000);loop.l=n;
+  if(n-lastSpawn>Math.max(650,1500-hit*55)){spawn();lastSpawn=n}
+  ships.forEach(s=>{if(s.dead)return;const dx=400-s.x,dy=225-s.y,d=Math.hypot(dx,dy);if(d<95){s.dead=true;s.g.remove();life--;lifeDraw();SFX.no();arena.classList.remove('hurt');void arena.offsetWidth;arena.classList.add('hurt');if(life<=0)end(false);return}
+   s.x+=dx/d*s.sp*dt;s.y+=dy/d*s.sp*dt;s.g.setAttribute('transform',`translate(${s.x.toFixed(1)} ${s.y.toFixed(1)})`)});
+  ships=ships.filter(s=>!s.dead||s.g.isConnected);raf=requestAnimationFrame(loop)}
+ function start(){shipsG.innerHTML='';ships=[];hit=0;life=3;$('#gHit').textContent=0;lifeDraw();$('#gOver').classList.add('hide');running=true;loop.l=0;lastSpawn=0;SFX.gong();raf=requestAnimationFrame(loop)}
+ function end(win){running=false;cancelAnimationFrame(raf);setTimeout(()=>{$('#gOver').classList.remove('hide');$('#gTitle').textContent=win?'Menang! Portugis terusir!':'Benteng terkepung…';
+  $('#gMsg').textContent=win?'Seperti Sultan Baabullah, kamu berhasil mengusir Portugis dari Ternate: kemenangan pertama pribumi Nusantara atas kekuatan Barat.':`Kamu mengusir ${hit} kapal. Rakyat Ternate pantang menyerah. Coba lagi!`;$('#gStart').textContent=win?'Main lagi':'Coba lagi';
+  if(win){SFX.win();award('usir');if(!RM)burst(24)}},400)}
+ $('#gStart').onclick=start;
+ new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&running){end(false)}}),{threshold:.15}).observe(arena);}
+
+/* ================= PERMAINAN PASANGAN ================= */
+{const PAIRS=[['Baab Mashur Malamo','Pendiri Ternate tahun 1257'],['Zainal Abidin','Sultan Bualawa, murid Sunan Giri'],['Sultan Khairun','Dibunuh lewat tipu daya, 1570'],['Sultan Baabullah','Penguasa 72 pulau'],['Caliati','Sultan pertama Tidore (1495–1512)'],['Sultan Nuku','Kejayaan Tidore, anti-imperialis']];
+ let cards=[],open=[],mv=0,ok=0,lock=false;
+ function deal(){cards=PAIRS.flatMap((p,i)=>[{t:p[0],k:i,p:1},{t:p[1],k:i,p:0}]).sort(()=>Math.random()-.5);open=[];mv=0;ok=0;$('#memMv').textContent=0;$('#memOk').textContent=0;$('#memFb').textContent='';
+  $('#mem').innerHTML=cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Kartu tertutup"><div class="fi"><div class="fa"><svg viewBox="0 0 24 24"><use href="#ic-clove"/></svg></div><div class="fbk${c.p?' p':''}">${c.t}</div></div></button>`).join('');
+  $$('#mem .mc').forEach(b=>b.onclick=()=>{if(lock||b.classList.contains('on')||b.classList.contains('ok'))return;b.classList.add('on');b.setAttribute('aria-label',cards[+b.dataset.i].t);open.push(b);
+   if(open.length===2){mv++;$('#memMv').textContent=mv;const [a,c]=open.map(x=>cards[+x.dataset.i]);
+    if(a.k===c.k&&a.p!==c.p){open.forEach(x=>{x.classList.remove('on');x.classList.add('ok')});open=[];ok++;$('#memOk').textContent=ok;SFX.ok();$('#memFb').className='fb ok';$('#memFb').textContent=`Cocok! ${PAIRS[a.k][0]}: ${PAIRS[a.k][1]}.`;
+     if(ok===6){$('#memFb').textContent=`Selesai dalam ${mv} langkah! `;const r=document.createElement('button');r.className='btn sm';r.textContent='Acak ulang';r.onclick=deal;$('#memFb').appendChild(r);award('memori');SFX.win()}}
+    else{lock=true;SFX.no();setTimeout(()=>{open.forEach(x=>{x.classList.remove('on');x.setAttribute('aria-label','Kartu tertutup')});open=[];lock=false},900)}}})}
+ deal();}
+
+/* ================= GALERI COVERFLOW ================= */
+{const g=$('#gal');const cf=()=>{const r=g.getBoundingClientRect(),cx=r.left+r.width/2;$$('#gal figure').forEach(f=>{const fr=f.getBoundingClientRect();const d=((fr.left+fr.width/2)-cx)/fr.width;const c=Math.max(-1.6,Math.min(1.6,d));f.style.transform=`rotateY(${-c*28}deg) scale(${1-Math.min(1,Math.abs(c))*.16})`;f.style.filter=`brightness(${1-Math.min(1,Math.abs(c))*.35})`;f.style.zIndex=String(10-Math.round(Math.abs(c)*3))})};
+ g.addEventListener('scroll',()=>requestAnimationFrame(cf),{passive:true});addEventListener('resize',cf);setTimeout(cf,300);}
+}
+</script>
+</body>
+</html>
